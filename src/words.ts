@@ -96,6 +96,26 @@ function chestWord(score: number | null): string {
   return score < 100 ? "FINE" : "WOW";
 }
 
+/** Nothing was typed, so the forty points for it are neither won nor lost, and there is no score out of 100. */
+export function lookedMarks({ groups }: Marks): Marks {
+  const untyped: Mark = { id: "commands", got: 0, max: 0, reason: "I typed nothing, so these 40 points are still open.", advice: null };
+  return { score: null, groups: groups.map((group) => (group.id === "works" ? { ...group, got: 0, max: 0, marks: [untyped] } : group)) };
+}
+
+/** For a repo that he has read but not tried. He must not sound as if he had. */
+export function lookedWords(input: { name: string; marks: Marks; commands: number; readme: boolean; project: ProjectView }): Words {
+  const name = oneLine(input.name) || "this repo";
+  const sum = (key: "got" | "max") => input.marks.groups.reduce((total, group) => total + group[key], 0);
+  const share = sum("max") === 0 ? 0 : Math.round((100 * sum("got")) / sum("max"));
+  const chest: Words["chest"] = [`${sum("got")}/${sum("max")}`, chestWord(share)];
+  const headline = !input.readme ? "Nothing to read." : share >= 85 ? "Good on paper." : share >= 60 ? "Fine, on paper." : "Not even on paper.";
+  const found = !input.readme ? `There is no README in ${name}.`
+    : input.commands === 0 ? "Its README has no command I could type."
+    : `Its README has ${input.commands === 1 ? "one command" : `${input.commands} commands`}. I read ${input.commands === 1 ? "it" : "them"} and typed nothing, so whether ${input.commands === 1 ? "it works" : "they work"} is still open.`;
+  const said = [introduction(name, input.project), found, ...aboutThisOne(input.marks)];
+  return { chest, headline, summary: said.filter((text) => text !== "").join(" ") };
+}
+
 function nothingToType(name: string, marks: Marks): string {
   const noReadme = marks.groups.some((group) => group.marks.some((mark) => mark.reason === NO_README));
   return noReadme

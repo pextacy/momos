@@ -340,6 +340,8 @@ export type Verdict = {
   failure: Failure | null;
   /** Set on recorded examples (and on replays of them). The page must show it. */
   example: { note: string } | null;
+  /** He read the repo on GitHub and typed nothing, because there is no machine. Then marks.score is null. */
+  looked?: true;
 };
 
 export type VerdictSummary = {
@@ -359,6 +361,8 @@ export type StateResponse = {
   mode: Mode;
   daily: { limit: number; left: number };
   waiting: number;
+  /** Without a machine he still reads real repos on GitHub. */
+  looks?: true;
   /** Recorded examples only. Verdicts on visitors' repos are never listed. */
   examples: VerdictSummary[];
 };

@@ -24,7 +24,7 @@ import type {
   TrialResult,
   Verdict,
 } from "./types.ts";
-import { failedWords, waitingWords, writeIssue, writeWords } from "./words.ts";
+import { failedWords, lookedMarks, lookedWords, waitingWords, writeIssue, writeWords } from "./words.ts";
 
 export type Judge = {
   /** `client` is the visitor's address where it is known. It stays in memory, for his share of the day. */
@@ -41,6 +41,8 @@ export type JudgeOptions = {
   /** Writes an opinion on the project. Without one the rest is the same. */
   critic?: Critic | null;
   mode: Mode;
+  /** In demo mode: read real repos on GitHub, and type nothing. Without it the demo refuses them. */
+  looks?: boolean;
   daily: number;
   store: Store;
   github: GithubReader;
@@ -74,6 +76,7 @@ export function createJudge(options: JudgeOptions): Judge {
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   const now = options.now ?? Date.now;
   const keepAwake = options.keepAwake ?? keepSpriteAwake;
+  const looks = mode === "demo" && options.looks === true;
 
   const waiting: Job[] = [];
   let running: Job | null = null;
@@ -181,7 +184,7 @@ export function createJudge(options: JudgeOptions): Judge {
     const { verdict } = job;
     setPhase(verdict, "reading");
     void save(verdict);
-    await keepAwake(15).catch((error) => logError("keep-awake", error));
+    if (!looks) await keepAwake(15).catch((error) => logError("keep-awake", error));
 
     const [owner = "", name = ""] = job.asked.split("/");
     const facts = await github.read({ owner, name });
@@ -201,6 +204,16 @@ export function createJudge(options: JudgeOptions): Judge {
     verdict.readme = facts.readme?.path ?? null;
     verdict.more = reading.more;
     verdict.steps = firstSteps(reading);
+
+    if (looks) {
+      // No cause: the words say once for all of them that nothing was typed.
+      verdict.steps = verdict.steps.map((step) => ({ ...step, state: "skipped" }));
+      const marks = lookedMarks(computeMarks({ facts, reading, steps: verdict.steps, now: now() }));
+      const project = understand(facts);
+      const words = lookedWords({ name: facts.name, marks, commands: reading.commands.length + reading.more, readme: facts.readme !== null, project });
+      Object.assign(verdict, { marks, words, project, looked: true, phase: "done", finishedAt: stamp() });
+      return;
+    }
 
     if (reading.commands.some((command) => command.skip === null)) {
       const result = await tryOut(job, facts, reading);
@@ -348,7 +361,7 @@ export function createJudge(options: JudgeOptions): Judge {
         return { ok: true, id: verdict.id };
       }
 
-      if (mode === "demo") {
+      if (mode === "demo" && !looks) {
         return {
           ok: false,
           code: "demo",
@@ -360,10 +373,10 @@ export function createJudge(options: JudgeOptions): Judge {
       const answer = await withTaken<Awaited<ReturnType<Judge["submit"]>>>((taken) => {
         const open = findOpen(asked);
         if (open) return { ok: true, id: open.verdict.id };
-        if (taken >= daily) {
+        if (!looks && taken >= daily) {
           return { ok: false, code: "daily-limit", message: "I have judged enough for today. Come back tomorrow." };
         }
-        if (client !== null && usedBy(client) >= Math.ceil(daily / SHARES)) {
+        if (!looks && client !== null && usedBy(client) >= Math.ceil(daily / SHARES)) {
           return { ok: false, code: "daily-limit", message: "You have had your share for today. The rest is for the others. Come back tomorrow." };
         }
         if (waiting.length >= MAX_WAITING) {
@@ -395,6 +408,7 @@ export function createJudge(options: JudgeOptions): Judge {
         mode,
         daily: { limit: daily, left },
         waiting: waiting.length,
+        ...(looks ? { looks: true as const } : {}),
         examples: store.examples().map((example) => ({
           id: example.id,
           repo: example.repo,

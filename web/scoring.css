@@ -1,0 +1,192 @@
+/* Only /scoring. The system is in style.css. */
+
+/* White after a colour needs its own room at the top. */
+main .block + .block:not([class*=" "]) { padding-top: 88px; }
+.block h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; }
+.block:target { scroll-margin-top: 64px; }
+.block-title[id] { scroll-margin-top: 96px; }
+
+/* ---------------------------------------------------------------- one row, one point */
+
+/* The labels are exactly as high as the rows they stand for: 100 rows of 7.56 pixels. */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; }
+.split-words { grid-column: 1 / -1; }
+.split-words .lead { margin-bottom: 32px; }
+#split-cloth { height: 756px; }
+.split-list { display: grid; grid-template-rows: 2fr 1fr 1fr 1fr; height: 756px; }
+.split-list li { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 24px; min-height: 0; padding-top: 14px; border-top: 4px solid var(--wool); }
+.split-list .works { --wool: #592468; }
+.split-list .readme { --wool: #14525f; }
+.split-list .repo { --wool: #761b34; }
+.split-list .life { --wool: #1f5a3c; }
+.split-list .big { color: var(--wool); font-size: 88px; font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.split-list .works .big { font-size: 128px; }
+.split-list h3 a { color: var(--ink); text-decoration-thickness: 1px; }
+.split-list div p { margin-top: 6px; color: var(--quiet); }
+
+/* ---------------------------------------------------------------- the calculator */
+
+.calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; margin-bottom: 72px; }
+.calc-form { grid-column: 1; grid-row: 1; padding: 24px; border-radius: 16px; background: var(--paper); }
+.calc-look { grid-column: 2; grid-row: 1; }
+.calc .switch { border-color: var(--edge); }
+.calc .switch[aria-pressed="true"] { border-color: var(--yarn); background: var(--yarn); color: var(--cream); }
+.presets .switch { padding: 4px 10px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.calc-row { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; min-width: 0; min-height: 57px; margin: 0; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); }
+.calc-row legend { float: left; width: 116px; padding: 0; font-weight: 600; }
+.calc-row code { white-space: nowrap; }
+.choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--edge); border-radius: 8px; overflow: clip; }
+.choice { position: relative; display: block; cursor: pointer; }
+.choice + .choice { border-left: 1px solid var(--line); }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice span { display: flex; align-items: center; justify-content: center; min-height: 38px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.choice:hover span { background: var(--mist); }
+.choice input:checked + span { background: var(--on, var(--quiet)); color: #ffffff; }
+.choice input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: -4px; box-shadow: inset 0 0 0 2px #ffffff; }
+.choice.works { --on: var(--green); }
+.choice.missing, .choice.repaired { --on: var(--amber); }
+.choice.broken { --on: var(--red); }
+.never { display: none; color: var(--quiet); font-size: 14px; }
+.calc-row.blocked .never { display: block; }
+.calc-row.blocked .choices { display: none; }
+.calc-row.blocked code { color: var(--quiet); text-decoration: line-through; }
+.count { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.count .button { border-color: var(--edge); }
+.count [aria-disabled="true"] { opacity: 0.5; cursor: default; }
+.calc-answer { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 48px; align-items: center; min-height: 148px; padding: 24px 32px; border-radius: 16px; background: var(--yarn); color: var(--cream); }
+.calc-got { min-width: 4.3em; font-size: clamp(44px, 6vw, 76px); font-weight: 900; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.calc-sum { font: 600 17px/1.5 var(--mono); }
+.calc-reason { margin-top: 6px; font-weight: 700; }
+
+.shelf .table th, .shelf .table td { border-bottom-color: #bdd0d1; }
+.worth { min-width: 760px; }
+.worth th[scope="row"] { width: 22%; font-weight: 700; }
+.worth td:nth-child(2), .worth td:nth-child(3) { width: 17%; }
+
+/* ---------------------------------------------------------------- the README, marked */
+
+.grade { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.paper { position: sticky; top: 96px; margin: 0; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 48px -28px rgb(8 40 46 / 45%); overflow: clip; }
+.paper figcaption { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 24px; background: var(--yarn); color: var(--cream); font-weight: 600; }
+.paper figcaption strong { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+.paper-text { padding: 28px 24px; font: 14px/1.7 var(--mono); overflow-wrap: anywhere; }
+.paper-text > * + *, .paper-text .title + p { margin-top: 18px; }
+.paper-text .title { font-weight: 700; }
+.paper-text [data-piece] { padding-left: 14px; border-left: 4px solid #d8c4dd; }
+.paper-text .out { border-color: var(--red); background: repeating-linear-gradient(135deg, #f7e6e4 0 6px, transparent 6px 12px); color: transparent; user-select: none; }
+.asks > li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.asks > li:first-child { padding-top: 0; }
+.ask-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.ask-head .button { flex: none; border-color: var(--edge); }
+.asks p { margin-top: 8px; }
+.asks strong { margin-right: 6px; }
+.asks .advice { display: block; }
+/* Without the buttons both answers are there to read. */
+.asks li:has(button:not([hidden])):not(.out) .if-out, .asks li.out .if-in { display: none; }
+
+/* ---------------------------------------------------------------- four files */
+
+.file { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 12px 48px; padding: 28px 0; border-top: 1px solid rgb(255 255 255 / 22%); }
+.file dt code { font-size: clamp(24px, 2.9vw, 34px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+.file .gone { color: var(--night-bad); text-decoration: line-through; text-decoration-thickness: 3px; }
+.file p { margin-top: 6px; color: var(--night-quiet); }
+.file .without p:first-child { margin-top: 0; color: var(--night-bad); font-weight: 600; }
+.file .without p + p { color: var(--night-text); }
+
+/* ---------------------------------------------------------------- kinds */
+
+.kinds-words { columns: 2; column-gap: 56px; max-width: none; margin-bottom: 48px; }
+.kinds-words p { margin: 0; break-inside: avoid; }
+.kinds { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 48px; align-items: start; }
+.kind-tabs { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+.kind-tabs .tab { border-color: transparent; text-align: left; }
+.kind-tabs .tab[aria-selected="true"] { border-color: var(--yarn); }
+.kind-panel > h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.kind-knows { min-height: 4.7em; margin-top: 10px; max-width: 46em; }
+.kind-facts { min-width: 0; margin: 20px 0 8px; padding: 18px 22px; border: 0; border-radius: 12px; background: var(--mist); }
+.kind-facts legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-weight: 700; }
+.kind-facts label { clear: both; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding: 5px 0; font-size: 15px; cursor: pointer; }
+.kind-facts input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--yarn); }
+.kind-four > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px 40px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.kind-four h4 { margin: 0; font-size: 18px; line-height: 1.3; }
+.kind-four .quiet { margin-top: 6px; font-size: 15px; }
+.kind-four .filler { margin-top: 6px; font-size: 14px; font-style: italic; }
+.kind-four dl > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+.kind-four dl > div + div { margin-top: 10px; }
+.kind-four dt { font-weight: 700; }
+.kind-four .advice { display: block; }
+
+/* ---------------------------------------------------------------- the chest */
+
+/* As wide as the range it stands for: 40, 30, 15 and 15 scores. The 100 hangs alone. */
+.scarf { display: grid; grid-template-columns: 40fr 30fr 15fr 15fr 128px; gap: 0; }
+.scarf li:last-child { padding-left: 24px; }
+.scarf p { margin-top: 12px; }
+.scarf strong { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.shrug { display: grid; grid-template-columns: 216px minmax(0, 32em); gap: 32px; align-items: center; margin-top: 48px; font-size: 18px; }
+
+/* ---------------------------------------------------------------- free, and sixty */
+
+.free { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 72px; }
+.free h3 { color: var(--quiet); font-size: 16px; }
+.free blockquote { margin: 8px 0 12px; font-size: clamp(22px, 2.3vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.but { margin-top: 64px; }
+.but ul { margin-top: 10px; padding-left: 20px; list-style: disc; }
+.but li { padding: 4px 0; }
+.sixty { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 96px; align-items: center; }
+.sixty .block-title { margin-bottom: 28px; }
+.sixty .actions { margin-top: 28px; }
+
+/* ---------------------------------------------------------------- sizes */
+
+@media (max-width: 1000px) {
+  .calc, .grade { grid-template-columns: minmax(0, 1fr); }
+  .calc-form, .calc-look { grid-column: 1; grid-row: auto; }
+  .calc-look { width: 100%; max-width: 440px; margin: 0 auto; }
+  .grade { gap: 40px; }
+  .paper { position: static; }
+  .split-list li { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+  .split-list .big, .split-list .works .big { font-size: 56px; }
+  .file { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .file dt { grid-column: 1 / -1; }
+  .kinds { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .kind-tabs { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .kind-tabs .tab { min-height: 36px; padding: 6px 12px; border-color: var(--edge); font-size: 14px; }
+  .kind-knows { min-height: 0; }
+  .scarf, .scarf li { grid-template-columns: 172px minmax(0, 1fr); gap: 20px 24px; }
+  .scarf { grid-template-columns: minmax(0, 1fr); }
+  .scarf li, .scarf li:last-child { display: grid; align-items: center; padding: 0; }
+  .scarf p { margin: 0; }
+  .shrug { grid-template-columns: 172px minmax(0, 1fr); gap: 24px; margin-top: 20px; font-size: 16px; }
+  .sixty { grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; }
+}
+
+@media (max-width: 640px) {
+  main .block + .block:not([class*=" "]) { padding-top: 56px; }
+  .split { grid-template-columns: 108px minmax(0, 1fr); gap: 0 18px; }
+  .split-list li { display: block; padding-top: 8px; }
+  .split-list .big { display: none; }
+  .split-list h3 { font-size: 18px; }
+  .split-list div p { font-size: 15px; line-height: 1.4; }
+  .worth { min-width: 0; }
+  .worth, .worth tbody { display: block; }
+  .worth thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .worth tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid #bdd0d1; }
+  .shelf .worth th[scope="row"], .shelf .worth td { width: auto; padding: 0; border: 0; }
+  .shelf .worth td:nth-child(2) { text-align: right; font-weight: 600; }
+  .shelf .worth td:nth-child(n + 3) { grid-column: 1 / -1; }
+  .shelf .worth td:nth-child(3) { color: var(--quiet); }
+  .worth td:nth-child(3)::before { content: "On the sweater: "; }
+  .calc-form { padding: 16px; }
+  .calc-row { display: block; }
+  .calc-row legend { float: none; margin-bottom: 2px; }
+  .choice span { font-size: 12px; letter-spacing: -0.01em; }
+  .calc-answer { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .calc-sum { font-size: 15px; }
+  .file, .kind-four > li, .free, .sixty { grid-template-columns: minmax(0, 1fr); }
+  .free { gap: 40px; }
+  .kinds-words { columns: auto; }
+  .kinds-words p + p { margin-top: 16px; }
+  .sixty-cloth { display: none; }
+}

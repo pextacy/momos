@@ -51,7 +51,7 @@ const PATCH_RED = "#cb2338";
 /** @typedef {{ name: string, color: string }} Yarn */
 
 /** @type {Yarn[]} */
-const GROUNDS = [
+export const GROUNDS = [
   { name: "maroon", color: "#761b34" },
   { name: "brown", color: "#8a431b" },
   { name: "forest", color: "#1f5a3c" },
@@ -62,7 +62,7 @@ const GROUNDS = [
 ];
 
 /** Red is missing on purpose: it belongs to the patches. */
-const BRIGHTS = {
+export const BRIGHTS = {
   lime: "#94ba2a",
   orange: "#e9842c",
   pink: "#e8698d",
@@ -96,7 +96,7 @@ const HOME_LIGHTS = ["#2fc6bb", "#a8d13a", "#ff7fa6", "#5cabf2", "#a877e0"];
 // ---------------------------------------------------------------- charts
 
 /** Each is 11 stitches wide and 7 rows high. */
-const MOTIFS = {
+export const MOTIFS = {
   reindeer: ["#.#.....#.#", ".##.....##.", "..##...##..", "...#####...", "..##.#.##..", "....###....", "....###...."],
   tree: [".....#.....", "....###....", "...#####...", "....###....", "..#######..", ".#########.", ".....#....."],
   heart: ["..##...##..", ".####.####.", ".#########.", "..#######..", "...#####...", "....###....", ".....#....."],
@@ -107,7 +107,7 @@ const MOTIFS = {
   ghost: ["...#####...", "..#######..", "..#..#..#..", "..#..#..#..", "..#######..", "..#######..", "..#.#.#.#.."],
 };
 
-const FONT = {
+export const FONT = {
   A: [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
   B: ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
   C: [".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."],
@@ -158,7 +158,7 @@ function triangle(x, high) {
 }
 
 /** Which stitches of a band take the second yarn. Each gets (column, row, rows). */
-const PATTERNS = {
+export const PATTERNS = {
   lattice: (c, r, n) => triangle(c, n - 1) === r || triangle(c, n - 1) === n - 1 - r,
   zigzag: (c, r, n) => triangle(c, n - 1) === n - 1 - r,
   slant: (c, r) => (c + r) % 5 === 0,

@@ -17,9 +17,11 @@ const mine = (change: Partial<Verdict> = {}): Verdict =>
   ({ ...example("cookie-swap"), id: "abcdefgh1234", repo: "a/b", example: null, url: "https://github.com/a/b", ...change });
 
 test("M60 the page can have a README read without a repo", () => {
-  assert.match(html, /<textarea id="reader-text"/);
-  assert.match(app, /"\/api\/read"/);
-  assert.match(html, /It is not kept\./);
+  const page = read("web/read.html");
+  assert.match(page, /<textarea id="reader-text"/);
+  assert.match(read("web/read.js"), /"\/api\/read"/);
+  assert.match(page, /It is not kept\./);
+  assert.match(html, /<main[\s\S]*href="\/read"[\s\S]*<\/main>/); // and the first page leads there
 });
 
 test("M61 the browser remembers its own verdicts, never examples or failures, and distrusts its memory", () => {
@@ -110,9 +112,9 @@ test("M73 noise is off until somebody wants it, and a bad score ends flat", () =
   assert.ok(bad!.at(-1)![0] < good!.at(-1)![0] * 0.8);
 });
 
-test("M74 snow lets clicks through and stays away for those who want no motion", () => {
+test("M74 snow is off until somebody wants it, lets clicks through and stays away for those who want no motion", () => {
   assert.match(css, /\.snow \{[^}]*pointer-events: none/);
-  assert.match(app, /recall\("snow", !stillness\.matches\)/);
+  assert.match(app, /recall\("snow", false\) === true && !stillness\.matches/);
   assert.match(html, /<canvas id="snow"[^>]*aria-hidden="true"/);
 });
 
@@ -179,7 +181,7 @@ test("M80 M81 the page reads an address exactly as the server does", () => {
 });
 
 test("M82 an example can be watched again", () => {
-  assert.match(app, /"Watch it happen"/);
+  assert.match(html, /id="replay"[^>]*>Watch it happen</);
 });
 
 test("M83 other yarn changes the colours and nothing else, and he answers when poked", () => {

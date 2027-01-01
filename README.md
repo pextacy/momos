@@ -14,7 +14,7 @@ Momos was the Greek god of mockery. He mocks the repo, never the person. This on
 
 1. Reads the repo from GitHub: the exact commit, the README, the list of files, a year of commits.
 2. Finds the commands in the README, at most 10. What needs a blank filled in, opens a window or changes something elsewhere is not typed, and he says why.
-3. Makes a new [Sprite](https://docs.fly.io/sprites/) for this one trial and types the commands there, in order. A server counts as working when its port answers.
+3. Makes a new machine for this one trial, a [Sprite](https://docs.fly.io/sprites/) or [a Docker container](#try-him-with-docker), and types the commands there, in order. A server counts as working when its port answers.
 4. If a command fails, he names a cause and tries a repair, then types the command again. If only a script's name was misspelled, he types the corrected command instead. He recommends a repair only if it worked.
 5. Works out what the project is and judges it by that. See below.
 6. Deletes the machine, gives marks with a reason for each, and writes an issue you can send to the repo. He never sends it himself.
@@ -40,13 +40,15 @@ With an Anthropic API key, Claude also writes an opinion on the project: what it
 
 ## What you can take with you
 
+The page types the whole trial again in a terminal, with the real output, while the sweater is knitted. Where something was repaired, it shows the README before and after.
+
 A verdict comes with a setup script with the repairs in it, a quick start for the README, a GitHub workflow that types the README on every push, a report, an issue, JUnit results, plain text, a small card and a badge. There is no issue when nothing broke, and no quick start or workflow when a command stayed broken. Only commands that worked get into the script, the quick start and the workflow. They live at `/api/verdicts/<id>/`, for example `/api/verdicts/<id>/badge.svg`, as long as the verdict does: he keeps the last 300.
 
-The page also shows the shortest way to more points, compares a repo with the last time, and saves the sweater as a wide or a square picture. What it remembers stays in your browser. Snow, noise and keys can be switched at the top.
+The page also shows the shortest way to more points, compares a repo with the last time, and saves the sweater as a wide or a square picture. What it remembers stays in your browser. Snow, sound and shortcuts can be switched at the bottom.
 
 ## Without a machine
 
-He can also only read a README: which commands he would type, and which marks it would lose. Nothing is typed, so this works in demo mode too. Paste the text on the first page, or point him at a folder. Then nothing leaves your computer:
+He can also only read a README: which commands he would type, and which marks it would lose. Nothing is typed, so this works in demo mode too. Paste the text on the page "Check a README", or point him at a folder. Then nothing leaves your computer. This reads his own README; put the path of your project in place of the dot:
 
 ```sh
 npm run momos -- read .
@@ -72,7 +74,11 @@ Then open http://localhost:8080. If something else is using that port, take anot
 
 ## Demo mode
 
-Without a Sprites token he starts in demo mode. There is no fresh machine then, so he only shows the recorded examples, and the page says so:
+Without a Sprites token or Docker he starts in demo mode. There is no fresh machine then, and the page says so.
+
+Type any public repo, and he reads it for real: the README, the list of files, a year of commits. He types nothing, so the 40 points for the commands stay open and the repo gets a sum out of 60 instead of a score. GitHub allows 60 anonymous requests an hour, which is enough for about ten repos. With `MOMOS_OFFLINE=1` he doesn't ask GitHub at all.
+
+A whole trial can be watched with the recorded examples, in a terminal beside the sweater that is knitted from it:
 
 | Type this | What happens |
 |---|---|
@@ -85,6 +91,22 @@ These projects are made up. Their commands really ran, but on a laptop and not o
 ```sh
 node scripts/record.ts
 ```
+
+## Try him with Docker
+
+He was made for Sprites, but a whole trial also works without an account, on your own computer. It takes [colima](https://github.com/abiosoft/colima) and docker, both free, about 10 GB of disk and some minutes. On a Mac:
+
+```text
+brew install colima docker
+./docker/setup.sh
+MOMOS_DOCKER=colima-momos npm start
+```
+
+`docker/setup.sh` makes a virtual machine of its own, called `momos`. It sees none of your folders, and a firewall keeps its containers away from your computer and your network. Every trial gets a new container in it, deleted afterwards. Before he types anything, he checks that the container can't reach your computer, and refuses it if it can. The firewall is gone after a restart of the virtual machine: run the script again then.
+
+Only you can open the page in this mode, unless you set `HOST`. Think twice: a virtual machine is a good wall, but behind it is your computer.
+
+`colima delete --profile momos` removes all of it.
 
 ## Tests
 
@@ -105,13 +127,15 @@ All of them are environment variables. There is no `.env` file, on purpose.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `SPRITES_TOKEN` | none | Sprites API token. Without it he is in demo mode |
+| `SPRITES_TOKEN` | none | Sprites API token. Without it and without Docker he is in demo mode |
+| `MOMOS_DOCKER` | none | A Docker context for trials without Sprites, such as `colima-momos`. A token wins over it |
 | `ANTHROPIC_API_KEY` | none | Optional. Pays for Claude's opinion, one request per trial. For that, `npm install` is needed once. The README, file names and output of the judged repo go to Anthropic. Not used in demo mode |
-| `MOMOS_DEMO` | none | `1` means demo mode, even with a token |
+| `MOMOS_DEMO` | none | `1` means demo mode, even with a token or Docker |
+| `MOMOS_OFFLINE` | none | `1` means that demo mode shows only the recorded examples and never asks GitHub |
 | `MOMOS_DAILY` | `8` | Trials per day (UTC). One visitor gets at most a third of them, rounded up: 3 of 8. A restart forgets who had how many |
 | `MOMOS_DATA` | `data` | Folder for the verdicts |
 | `PORT` | `8080` | |
-| `HOST` | `0.0.0.0`, in demo mode `127.0.0.1` | |
+| `HOST` | `0.0.0.0`, without a token `127.0.0.1` | |
 
 ## Put him on a Sprite
 
@@ -234,7 +258,7 @@ fly sprites destroy -o "$ORG" momos
 
 ## How strangers' code is kept away
 
-- It only ever runs on a bench: a new Sprite for each trial, deleted afterwards. If he is stopped in between, he deletes the leftovers at the next start.
+- It only ever runs on a bench: a new Sprite or container for each trial, deleted afterwards. If he is stopped in between, he deletes the leftovers at the next start.
 - A bench gets no token, no secret and no connector.
 - A bench can reach the whole internet, because READMEs download things. So whoever submits a repo can use it for about 12 minutes, on your bill, and longer if deleting it fails: then it stays until the next trial or the next start. Sprites can limit this with a network policy, but he doesn't set one.
 - One trial at a time, 5 waiting, 4 minutes for a command, 12 minutes for a trial.
@@ -244,7 +268,7 @@ The technical notes are in [docs/DOCS.md](docs/DOCS.md).
 
 ## What is unfinished
 
-- He has never run on real Sprites. Everything about them comes from the documentation and was tested against fakes. The first thing to check is whether a command he starts in the background goes on after the call that started it has ended.
+- He has never run on real Sprites. Everything about them comes from the documentation and was tested against fakes. Whole trials of real repos have only run in Docker containers. The first thing to check on a Sprite is whether a command he starts in the background goes on after the call that started it has ended.
 - Also unchecked: whether the small token may create a bench with limits on its size, and whether a bench without a connector answers with the empty list he waits for. If not, every trial ends as his bad luck.
 - He tells visitors apart by the header `Fly-Client-IP`. That is documented for Fly.io apps, not for Sprites. If a Sprite doesn't send it, all visitors together get 6 requests a minute, and one of them can use up the day.
 - Claude's opinion has only been tested with invented answers, never with a real key.

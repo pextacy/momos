@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works - Momos</title>
+  <meta name="description" content="How Momos types a README into a fresh machine, repairs what fails and judges it.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/how.css">
+  <script type="module" src="/how.js"></script>
+</head>
+<body class="yarn-petrol">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" data-local>Momos</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/how" aria-current="page">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/sweaters">Sweaters</a>
+        <a href="/read">Check a README</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="button primary small go" href="/" data-local>Judge a repo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap page-head-grid">
+        <div>
+          <h1>What happens to your repo</h1>
+          <p class="lead">Momos types your README into a machine that has never seen your project. When a command fails, he names a cause, tries a repair and types it again. Then he judges. Here is every step of that, and where it stops.</p>
+        </div>
+        <canvas class="cloth" data-size="10" data-fixed data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;ground&quot;: &quot;petrol&quot;, &quot;rows&quot;: 4}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;word&quot;: &quot;HOW&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;motif&quot;: &quot;computer&quot;, &quot;color&quot;: &quot;mint&quot;, &quot;ground&quot;: &quot;navy&quot;}, {&quot;motif&quot;: &quot;bug&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;motif&quot;: &quot;heart&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;red&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;ground&quot;: &quot;petrol&quot;, &quot;rows&quot;: 5}, {&quot;plain&quot;: 2, &quot;ground&quot;: &quot;petrol&quot;}]" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <section class="block shelf" aria-labelledby="trial-title">
+      <div class="wrap">
+        <h2 class="block-title" id="trial-title">One trial, from the address to the verdict</h2>
+        <p class="lead">This is a recorded example. The project, <code>invented/cookie-swap</code>, is made up. Its commands really ran, on a laptop and not on a fresh machine. The sweater is knitted from that recording.</p>
+
+        <div class="trial" id="trial">
+          <div class="trial-side" id="trial-side">
+            <div class="trial-stand">
+              <div class="stage">
+                <canvas class="sweater" id="trial-sweater" role="img" aria-label="Momos in a plain sweater"></canvas>
+                <canvas class="face" id="trial-face" aria-hidden="true"></canvas>
+              </div>
+              <div class="trial-says">
+                <p class="trial-caption" id="trial-caption" aria-live="polite"></p>
+                <div class="actions">
+                  <button class="button small" type="button" id="trial-back">Back</button>
+                  <button class="button small" type="button" id="trial-next">Next step</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="trial-steps" id="trial-steps">
+            <li class="trial-step" data-caption="A plain sweater. He knows no commands yet.">
+              <h3>He reads the repo</h3>
+              <p>You give him an address. He asks GitHub for the exact commit, the README, the list of files and a year of commits. He only reads, and treats private repos as if they didn't exist.</p>
+              <dl class="facts">
+                <div><dt>Repo</dt><dd>invented/cookie-swap</dd></div>
+                <div><dt>Commit</dt><dd><code id="trial-sha">4c19fa7e60b3</code></dd></div>
+                <div><dt>Looks like</dt><dd>a web app</dd></div>
+              </dl>
+            </li>
+            <li class="trial-step" data-caption="Each command gets a grey band. The third won't be typed, so it stays grey.">
+              <h3>He finds the commands</h3>
+              <p>He goes through the README's Markdown and keeps at most 10 commands, in order. A <code>cd</code> means nothing alone, so it is typed together with the line after it.</p>
+              <div class="sheet readme" role="group" aria-label="Lines 7 to 16 of the README">
+                <p><span class="nr">7</span><code>## Getting started</code></p>
+                <p class="take"><span class="nr">10</span><code>cd app</code><em>typed with the next line</em></p>
+                <p class="take"><span class="nr">11</span><code>npm ci</code><em>command 1</em></p>
+                <p class="take"><span class="nr">12</span><code>npm run dev</code><em>command 2</em></p>
+                <p class="leave"><span class="nr">13</span><code>npm run invite -- --name &lt;your-name&gt;</code><em>not typed</em></p>
+                <p><span class="nr">16</span><code>The page is at http://localhost:4180.</code></p>
+              </div>
+              <p>Why not the last one? <q>It has a blank to fill in, and I won't guess.</q></p>
+            </li>
+            <li class="trial-step" data-caption="The wool is ready.">
+              <h3>He gets an empty machine</h3>
+              <p>A trial gets a new <a href="https://docs.fly.io/sprites/">Sprite</a> of its own, with 2 processors, 4 GB of memory and nothing of yours on it. He notes which tools are there and fetches that one commit.</p>
+              <p>This recording had a laptop instead. It brought along:</p>
+              <dl class="facts tools" id="trial-tools">
+                <div><dt>node</dt><dd>v25.2.1</dd></div>
+                <div><dt>npm</dt><dd>11.6.2</dd></div>
+                <div><dt>python3</dt><dd>3.9.6</dd></div>
+                <div><dt>go</dt><dd>1.26.4</dd></div>
+                <div><dt>ruby</dt><dd>2.6.10</dd></div>
+              </dl>
+            </li>
+            <li class="trial-step" data-caption="The first band is being knitted.">
+              <h3>He types the first command</h3>
+              <p>Exactly as the README has it. Then he looks every 1.5 seconds: has it ended, and has a port opened?</p>
+              <pre class="tape"><span class="typed">cd app &amp;&amp; npm ci</span>
+<span class="wrong">npm error code EUSAGE</span>
+<span class="wrong">npm error</span>
+<span class="wrong">npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.</span></pre>
+              <details>
+                <summary>The whole output</summary>
+                <pre id="trial-output" tabindex="0">npm error code EUSAGE
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Missing: cookie-recipes@0.1.0 from lock file
+npm error Missing: cookie-recipes@0.1.0 from lock file
+npm error
+npm error Clean install a project
+npm error
+npm error Usage:
+npm error npm ci
+npm error
+npm error Options:
+npm error [--install-strategy &lt;hoisted|nested|shallow|linked&gt;] [--legacy-bundling]
+npm error [--global-style] [--omit &lt;dev|optional|peer&gt; [--omit &lt;dev|optional|peer&gt; ...]]
+npm error [--include &lt;prod|dev|optional|peer&gt; [--include &lt;prod|dev|optional|peer&gt; ...]]
+npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+npm error [--no-bin-links] [--no-fund] [--dry-run]
+npm error [-w|--workspace &lt;workspace-name&gt; [-w|--workspace &lt;workspace-name&gt; ...]]
+npm error [--workspaces] [--include-workspace-root] [--install-links]
+npm error
+npm error aliases: clean-install, ic, install-clean, isntall-clean
+npm error
+npm error Run "npm help ci" for more info
+npm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-31T16_32_19_234Z-debug-0.log</pre>
+              </details>
+            </li>
+            <li class="trial-step" data-caption="That row isn't holding.">
+              <h3>It fails, and he names a cause</h3>
+              <p>He compares the output with the mistakes he knows, and the first real error decides. If it is the machine's fault or the network's, the repo is not blamed. This one is the repo's.</p>
+              <blockquote class="says" id="trial-cause">package.json and package-lock.json don't agree, so npm refuses to install.</blockquote>
+              <p id="trial-advice">Run <code>npm install</code> and commit the new package-lock.json. It worked for you because your node_modules folder was already there.</p>
+            </li>
+            <li class="trial-step" data-caption="Broken, then repaired: a patch.">
+              <h3>He tries a repair, then types it again</h3>
+              <p>The repair runs on the same machine. Then comes the README's own command, unchanged. Only because it worked this time does he recommend the repair.</p>
+              <pre class="tape"><span class="typed fix">npm install --no-audit --no-fund</span>
+<span class="typed">cd app &amp;&amp; npm ci</span>
+<span class="right">works now</span></pre>
+              <p>Failure, repair and second try took 6 seconds. He gives a command at most two repairs. After that it stays broken, and the commands behind it are never reached.</p>
+            </li>
+            <li class="trial-step" data-caption="It works: whole wool.">
+              <h3>He types the next one</h3>
+              <p>The folder and the exported variables carry over, so he is still in <code>app</code>. A server never ends, so it counts as working when its port answers. It stays up for the commands that follow.</p>
+              <pre class="tape"><span class="typed">npm run dev</span>
+&gt; cookie-swap@0.3.0 dev
+&gt; node server.js
+
+Cookies at http://localhost:4180
+<span class="right">answers on port 4180</span></pre>
+            </li>
+            <li class="trial-step" data-caption="Finished. The score goes on the chest.">
+              <h3>He deletes the machine and judges</h3>
+              <blockquote class="says" id="trial-headline">It died on the doorstep.</blockquote>
+              <dl class="sum" id="trial-sum">
+                <div><dt>It works</dt><dd>25/40</dd></div>
+                <div><dt>The README</dt><dd>15/20</dd></div>
+                <div><dt>The repo</dt><dd>10/20</dd></div>
+                <div><dt>As a web app</dt><dd>10/20</dd></div>
+                <div class="all"><dt>Together</dt><dd>60/100</dd></div>
+              </dl>
+              <p>A command that needed a repair earns a quarter of its points. Every lost point has a reason, and there is an issue ready to send. He never sends it himself.</p>
+              <p class="actions"><a class="button primary" href="/v/example-cookie-swap">Open this verdict</a> <a class="button" href="/scoring">See how he scores</a></p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="refuse-title">
+      <div class="wrap refuse">
+        <div class="refuse-side">
+          <h2 class="block-title" id="refuse-title">What he refuses to type</h2>
+          <p>Most commands he types as they are. Five kinds he leaves alone, and the verdict says which and why. A command he refuses costs the repo nothing under "It works".</p>
+          <p>He also drops what he doesn't need, such as the <code>git clone</code> of the repo he already has.</p>
+          <form class="try" id="try" hidden>
+            <label for="try-command">Ask him about a command</label>
+            <div class="field">
+              <input id="try-command" name="command" type="text" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" value="git push origin main">
+              <button class="button primary" type="submit">Ask</button>
+            </div>
+            <p class="try-answer" id="try-answer" role="status"></p>
+            <p class="note">He only reads it. Nothing is typed. For a whole file, <a href="/read">check a README</a>.</p>
+          </form>
+        </div>
+        <dl class="refusals">
+          <div>
+            <dt>It has a blank to fill in, and I won't guess.</dt>
+            <dd><code>export API_KEY=your-key-here</code> <code>npm run invite -- --name &lt;your-name&gt;</code></dd>
+          </div>
+          <div>
+            <dt>It opens a window. There is nobody in front of this machine.</dt>
+            <dd><code>code .</code> <code>vim .env</code> <code>open http://localhost:3000</code></dd>
+          </div>
+          <div>
+            <dt>It changes something outside this machine. I keep my hands off that.</dt>
+            <dd><code>git push origin main</code> <code>npm publish</code> <code>terraform apply</code></dd>
+          </div>
+          <div>
+            <dt>It is for another kind of computer.</dt>
+            <dd><code>brew install ffmpeg</code> <code>choco install nodejs</code> <code>run.bat</code></dd>
+          </div>
+          <div>
+            <dt>It is too long to type.</dt>
+            <dd>Anything over 2,000 bytes.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block mist" aria-labelledby="repairs-title">
+      <div class="wrap" id="repairs">
+        <h2 class="block-title" id="repairs-title">How he repairs</h2>
+        <p class="lead">He knows the usual mistakes. For each he has a cause, something for you to change, and often a repair to try on the spot. These are a few of them, in his own words.</p>
+        <div class="tabs" role="tablist" aria-label="Kinds of project" id="repair-tabs">
+          <button class="tab" type="button" role="tab" id="tab-node" aria-controls="panel-node" aria-selected="true">Node.js</button>
+          <button class="tab" type="button" role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false">Python</button>
+          <button class="tab" type="button" role="tab" id="tab-compiled" aria-controls="panel-compiled" aria-selected="false">Rust and Go</button>
+          <button class="tab" type="button" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false">Ruby and PHP</button>
+          <button class="tab" type="button" role="tab" id="tab-java" aria-controls="panel-java" aria-selected="false">Java and .NET</button>
+          <button class="tab" type="button" role="tab" id="tab-any" aria-controls="panel-any" aria-selected="false">Anywhere</button>
+        </div>
+        <div class="repairs" role="tabpanel" id="panel-node" aria-labelledby="tab-node">
+          <h3 class="repairs-name">Node.js</h3>
+          <article class="repair-row" data-rule="node-missing-module">
+            <pre class="tape"><span class="typed">npm run dev</span>
+<span class="wrong">sh: 1: vite: not found</span></pre>
+            <div>
+              <h4>It needs vite, and at this point no packages are installed.</h4>
+              <p>Add <code>npm install</code> to the README, before this command.</p>
+              <p class="tries"><span>He tries</span> <code>npm install --no-audit --no-fund</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="npm-missing-script">
+            <pre class="tape"><span class="typed">npm run biuld</span>
+<span class="wrong">npm error Missing script: "biuld"</span></pre>
+            <div>
+              <h4>package.json has no script called biuld.</h4>
+              <p>Add the script biuld, or name the right one in the README.</p>
+              <p class="tries"><span>He tries</span> <code>npm run build</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="node-openssl">
+            <pre class="tape"><span class="typed">npm run build</span>
+<span class="wrong">Error: error:0308010C:digital envelope routines::unsupported</span></pre>
+            <div>
+              <h4>Its build tool uses an old kind of hash that Node has refused since version 17.</h4>
+              <p>The old-OpenSSL switch only hides it. A newer version of the build tool, such as webpack 5, would be better, but I haven't tried that.</p>
+              <p class="tries"><span>He tries</span> <code>export NODE_OPTIONS=--openssl-legacy-provider</code></p>
+            </div>
+          </article>
+        </div>
+        <div class="repairs" role="tabpanel" id="panel-python" aria-labelledby="tab-python">
+          <h3 class="repairs-name">Python</h3>
+          <article class="repair-row" data-rule="py-externally-managed">
+            <pre class="tape"><span class="typed">pip install -r requirements.txt</span>
+<span class="wrong">error: externally-managed-environment</span></pre>
+            <div>
+              <h4>The README installs into the system's own Python, and a fresh Linux refuses that.</h4>
+              <p>Add <code>python3 -m venv .venv</code> and <code>. .venv/bin/activate</code> to the README, before the first pip command.</p>
+              <p class="tries"><span>He tries</span> <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="py-missing-module">
+            <pre class="tape"><span class="typed">python3 app.py</span>
+<span class="wrong">ModuleNotFoundError: No module named 'flask'</span></pre>
+            <div>
+              <h4>It needs flask, and nothing I typed before this installed it.</h4>
+              <p>Add <code>pip install -r requirements.txt</code> to the README, and check that flask is on the list.</p>
+              <p class="tries"><span>He tries</span> <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="py-no-python">
+            <pre class="tape"><span class="typed">python app.py</span>
+<span class="wrong">bash: line 1: python: command not found</span></pre>
+            <div>
+              <h4>There is no command called python on a fresh Linux. It only knows python3.</h4>
+              <p>Start with <code>python3 -m venv .venv</code> and <code>. .venv/bin/activate</code>. After that, python and pip both exist.</p>
+              <p class="tries"><span>He tries</span> <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate</code></p>
+            </div>
+          </article>
+        </div>
+        <div class="repairs" role="tabpanel" id="panel-compiled" aria-labelledby="tab-compiled">
+          <h3 class="repairs-name">Rust and Go</h3>
+          <article class="repair-row" data-rule="cargo-locked">
+            <pre class="tape"><span class="typed">cargo build --locked</span>
+<span class="wrong">error: cannot update the lock file Cargo.lock because --locked was passed to prevent this</span></pre>
+            <div>
+              <h4>Cargo.toml and Cargo.lock don't agree, so cargo refuses to build.</h4>
+              <p>Run <code>cargo update --workspace</code> and commit the new Cargo.lock.</p>
+              <p class="tries"><span>He tries</span> <code>cargo update --workspace</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="rust-target">
+            <pre class="tape"><span class="typed">cargo build</span>
+<span class="wrong">note: the `wasm32-unknown-unknown` target may not be installed</span></pre>
+            <div>
+              <h4>It compiles for wasm32-unknown-unknown, and Rust doesn't bring that along by itself.</h4>
+              <p>Add <code>rustup target add wasm32-unknown-unknown</code> to the README, before this command.</p>
+              <p class="tries"><span>He tries</span> <code>rustup target add wasm32-unknown-unknown</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="go-sum">
+            <pre class="tape"><span class="typed">go build</span>
+<span class="wrong">main.go:4:2: missing go.sum entry for module providing package example.org/x</span></pre>
+            <div>
+              <h4>go.mod and go.sum don't list everything the code uses.</h4>
+              <p>Run <code>go mod tidy</code> and commit go.mod and go.sum.</p>
+              <p class="tries"><span>He tries</span> <code>go mod tidy</code></p>
+            </div>
+          </article>
+        </div>
+        <div class="repairs" role="tabpanel" id="panel-web" aria-labelledby="tab-web">
+          <h3 class="repairs-name">Ruby and PHP</h3>
+          <article class="repair-row" data-rule="bundler-platform">
+            <pre class="tape"><span class="typed">bundle install</span>
+<span class="wrong">Your bundle only supports platforms ["arm64-darwin-23"] but your local platform is x86_64-linux.</span></pre>
+            <div>
+              <h4>Gemfile.lock was written for another kind of computer.</h4>
+              <p>Run <code>bundle lock --add-platform x86_64-linux</code> and commit Gemfile.lock.</p>
+              <p class="tries"><span>He tries</span> <code>bundle lock --add-platform x86_64-linux</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="composer-no-vendor">
+            <pre class="tape"><span class="typed">php index.php</span>
+<span class="wrong">PHP Fatal error: Uncaught Error: Failed opening required 'vendor/autoload.php'</span></pre>
+            <div>
+              <h4>It needs its PHP packages, and at this point none are installed.</h4>
+              <p>Add <code>composer install</code> to the README, before this command.</p>
+              <p class="tries"><span>He tries</span> <code>composer install --no-interaction</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="laravel-key">
+            <pre class="tape"><span class="typed">php artisan migrate</span>
+<span class="wrong">No application encryption key has been specified.</span></pre>
+            <div>
+              <h4>Laravel wants a key of its own, and the README doesn't say how to make one.</h4>
+              <p>Add <code>cp .env.example .env</code> and <code>php artisan key:generate</code> to the README, before this command.</p>
+              <p class="tries"><span>He tries</span> <code>cp -n .env.example .env &amp;&amp; php artisan key:generate</code></p>
+            </div>
+          </article>
+        </div>
+        <div class="repairs" role="tabpanel" id="panel-java" aria-labelledby="tab-java">
+          <h3 class="repairs-name">Java and .NET</h3>
+          <article class="repair-row" data-rule="java-version">
+            <pre class="tape"><span class="typed">mvn package</span>
+<span class="wrong">[ERROR] Fatal error compiling: error: release version 21 not supported</span></pre>
+            <div>
+              <h4>It needs Java 21, and a fresh machine has another one.</h4>
+              <p>Say in the README that it needs Java 21.</p>
+              <p class="tries"><span>He tries</span> <code>sudo apt-get update &amp;&amp; sudo apt-get install -y openjdk-21-jdk-headless &amp;&amp; export JAVA_HOME="$(ls -d /usr/lib/jvm/java-21-openjdk-* | head -n 1)" &amp;&amp; export PATH="$JAVA_HOME/bin:$PATH"</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="gradle-wrapper">
+            <pre class="tape"><span class="typed">./gradlew build</span>
+<span class="wrong">Error: Could not find or load main class org.gradle.wrapper.GradleWrapperMain</span></pre>
+            <div>
+              <h4>The Gradle wrapper is only half there: its jar isn't in the repo.</h4>
+              <p>Commit gradle/wrapper/gradle-wrapper.jar. A .gitignore with <code>*.jar</code> in it often hides that file.</p>
+              <p class="tries none">He has nothing to try, so it stays broken.</p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="dotnet-sdk">
+            <pre class="tape"><span class="typed">dotnet run</span>
+<span class="wrong">error NETSDK1045: The current .NET SDK does not support targeting .NET 9.0.</span></pre>
+            <div>
+              <h4>It needs .NET 9.0, and a fresh machine doesn't have it.</h4>
+              <p>Say in the README which version of .NET it needs: 9.0.</p>
+              <p class="tries"><span>He tries</span> <code>curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 9.0 &amp;&amp; export PATH="$HOME/.dotnet:$PATH"</code></p>
+            </div>
+          </article>
+        </div>
+        <div class="repairs" role="tabpanel" id="panel-any" aria-labelledby="tab-any">
+          <h3 class="repairs-name">Anywhere</h3>
+          <article class="repair-row" data-rule="permission-denied">
+            <pre class="tape"><span class="typed">./start.sh</span>
+<span class="wrong">bash: line 1: ./start.sh: Permission denied</span></pre>
+            <div>
+              <h4>start.sh isn't marked as a program, so Linux won't start it.</h4>
+              <p>Run <code>git update-index --chmod=+x start.sh</code> and commit that.</p>
+              <p class="tries"><span>He tries</span> <code>chmod +x start.sh</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="env-file-missing">
+            <pre class="tape"><span class="typed">docker compose up</span>
+<span class="wrong">env file /home/sprite/thing/.env not found</span></pre>
+            <div>
+              <h4>It needs a .env file, and the README doesn't say how to make one.</h4>
+              <p>Add <code>cp .env.example .env</code> to the README, before this command.</p>
+              <p class="tries"><span>He tries</span> <code>cp -n .env.example .env</code></p>
+            </div>
+          </article>
+          <article class="repair-row" data-rule="git-ssh">
+            <pre class="tape"><span class="typed">git clone git@github.com:acme/lib.git</span>
+<span class="wrong">git@github.com: Permission denied (publickey).</span></pre>
+            <div>
+              <h4>It fetches code over SSH, and that needs a key only its owner has.</h4>
+              <p>Use the https address, so strangers can fetch it too.</p>
+              <p class="tries"><span>He tries</span> <code>git config --global url."https://github.com/".insteadOf "git@github.com:"</code></p>
+            </div>
+          </article>
+        </div>
+        <div class="repairs-end">
+          <p><strong>And when he doesn't recognise an error?</strong> <q>It fails, and I don't know why. The end of the output is below.</q></p>
+          <p>Most of these repairs have never met a real failure. They were tested with error messages written down from the tools' documentation and sources. He tries each one before he recommends it, so a wrong one costs time, not trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block dyed" aria-labelledby="machines-title">
+      <div class="wrap">
+        <h2 class="block-title" id="machines-title">Strangers' code is kept away from his keys</h2>
+        <p class="lead">There are two kinds of machine. The judge runs the page and lasts. A bench is made for one trial, runs whatever the repo brings along, and is deleted.</p>
+
+        <div class="machines">
+          <p class="outside from-github"><strong>GitHub</strong> public repos, read only</p>
+          <div class="machine">
+            <h3>The judge</h3>
+            <p>Keeps the keys. Never runs a repo's code.</p>
+            <ul>
+              <li class="yes">May use the GitHub connector</li>
+              <li class="yes">Holds a token that only reaches machines called <code>momos-bench-...</code></li>
+              <li class="yes">Keeps the verdicts</li>
+              <li class="no">Runs nothing from the repo</li>
+            </ul>
+          </div>
+          <div class="wall">
+            <canvas class="cloth" data-size="9" data-fixed data-still data-cloth="[{&quot;pattern&quot;: &quot;lattice&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;red&quot;, &quot;rows&quot;: 7}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;red&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;ground&quot;: &quot;maroon&quot;, &quot;rows&quot;: 5}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;maroon&quot;}]" aria-hidden="true"></canvas>
+            <p class="lane to-bench">Short scripts go in</p>
+            <p class="lane to-judge">Printed text comes out</p>
+          </div>
+          <div class="machine bench">
+            <h3>The bench</h3>
+            <p>Runs the repo's code. Has nothing worth stealing.</p>
+            <ul>
+              <li class="yes">Types the README's commands</li>
+              <li class="yes">Reaches the whole internet</li>
+              <li class="no">Gets no token and no secret</li>
+              <li class="no">Gets no GitHub connector</li>
+            </ul>
+          </div>
+          <p class="outside from-net"><strong>Internet</strong> what READMEs download</p>
+        </div>
+
+        <div class="why">
+          <div>
+            <h3>Why two?</h3>
+            <p>On a Sprite, a connector isn't tied to one program. Any process there can use it, if the policy covers that Sprite. A repo's code on the judge could borrow his access to GitHub.</p>
+          </div>
+          <div>
+            <h3>Who checks?</h3>
+            <p>He does, before every trial. He asks the new bench which connectors it can see. Unless the answer is clearly "none", he types nothing and deletes it.</p>
+          </div>
+          <div>
+            <h3>And the text that comes back?</h3>
+            <p>The repo's code could have written it. So he trusts none of it, and checks every value before he uses it again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="limits-title">
+      <div class="wrap">
+        <h2 class="block-title" id="limits-title">His patience has limits</h2>
+        <dl class="patience">
+          <div class="p-trial"><dt>A whole trial</dt><dd>12 minutes</dd></div>
+          <div class="p-command"><dt>One command</dt><dd>4 minutes</dd></div>
+          <div class="p-repair"><dt>One repair</dt><dd>4 minutes</dd></div>
+        </dl>
+        <div class="limits">
+          <dl class="counts">
+            <div><dt>trial at a time</dt><dd>1</dd></div>
+            <div><dt>repos waiting, at most</dt><dd>5</dd></div>
+            <div><dt>commands from a README, at most</dt><dd>10</dd></div>
+            <div><dt>repairs for one command, at most</dt><dd>2</dd></div>
+            <div><dt>trials a day, unless his host sets another number</dt><dd>8</dd></div>
+          </dl>
+          <div class="callout">
+            <h3>What this doesn't stop</h3>
+            <p>A bench can reach the whole internet, and no network policy limits that. So whoever submits a repo can use the machine for about 12 minutes, at the host's expense. If deleting it fails, it stays until the next trial or the next start.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block shelf" aria-labelledby="luck-title">
+      <div class="wrap luck">
+        <div class="luck-side" id="luck-side">
+          <div class="stage">
+            <canvas class="sweater" id="luck-sweater" role="img" aria-label="Momos, looking sorry, in a sweater that says: my fault"></canvas>
+            <canvas class="face" id="luck-face" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div>
+          <h2 class="block-title" id="luck-title">His own bad luck never costs points</h2>
+          <p>A command he couldn't judge fairly isn't counted. The 40 points are then shared by the commands he could judge. If there are none, the repo gets no score instead of a bad one.</p>
+          <ul class="lucks">
+            <li><q>The network let me down. That is my bad luck, not the repo's.</q> <span>He waits 3 seconds and tries again, then 8 seconds and once more.</span></li>
+            <li><q>It took longer than my patience, which is 4 minutes. That doesn't count.</q></li>
+            <li><q>It needs a graphics card, and my machine has none.</q></li>
+            <li><q>It needs an API key, and I don't have one.</q> <span>That is fair if the README says a key is needed. If it never mentions one, that is the README's fault.</span></li>
+          </ul>
+          <p>A failure that he can't explain does count, unless he had skipped a command before it or couldn't judge one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="unproven-title">
+      <div class="wrap unproven">
+        <h2 id="unproven-title">He has never run on a real Sprite.</h2>
+        <div>
+          <h3>What is not proven yet</h3>
+          <ul>
+            <li>Everything he knows about Sprites comes from their documentation. It was tested against fakes.</li>
+            <li>Whole trials of real repos have run, but in Docker containers on a laptop.</li>
+            <li>The first thing to check on a Sprite is whether a command he starts in the background goes on after the call that started it has ended.</li>
+            <li>The GitHub connector has never been used either. Without it he reads GitHub anonymously.</li>
+            <li>He finds commands in Markdown. Steps that are only described in words, or are on another page, he misses.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What this site does instead</h3>
+          <ul>
+            <li>It runs in demo mode, without fresh machines.</li>
+            <li>Give him a public repo, and he reads it for real. He types nothing, so the 40 points for the commands stay open. You get a sum out of 60, not a score.</li>
+            <li>Three invented projects show a whole trial, recorded on a laptop.</li>
+            <li>With Docker on your own computer he types into a fresh container. <a href="https://github.com/pextacy/momos#try-him-with-docker">How to set it up</a></li>
+          </ul>
+          <p class="actions"><a class="button primary" href="/">Judge a repo</a> <a class="button" href="/docs">Read the docs</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">Momos</p>
+        <p>The Greek god of mockery, now reading READMEs. He mocks the repo, never the person.</p>
+      </div>
+      <nav aria-label="Try him"><h2>Try him</h2>
+        <a href="/">Judge a repo</a>
+        <a href="/read">Check a README</a>
+        <a href="/sweaters">Look at sweaters</a>
+      </nav>
+      <nav aria-label="Understand him"><h2>Understand him</h2>
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -9,6 +9,7 @@ import { GithubError } from "../src/github.ts";
 import type { GithubReader } from "../src/github.ts";
 import { createJudge } from "../src/queue.ts";
 import type { JudgeOptions } from "../src/queue.ts";
+import { writeShape } from "../src/share.ts";
 import { openStore } from "../src/store.ts";
 import type { Store } from "../src/store.ts";
 import type { FakePlan, RepoFacts, RepoName, Step, Verdict } from "../src/types.ts";
@@ -529,4 +530,39 @@ test("demo: no real trials, and the state lists examples only", async (t) => {
     waiting: 0,
     examples: [{ id: "example-thing", repo: "invented/thing", sha: EXAMPLE.sha, score: 50, word: "OH NO", example: true }],
   });
+});
+
+test("demo with looks: a real repo is read, nothing is typed, and nothing claims otherwise", async (t) => {
+  const { judge, store, benches, reads } = await setup(t, { mode: "demo", looks: true });
+  const id = await submit(judge, "a/one");
+  await judge.idle();
+  const verdict = await judge.get(id);
+  assert.equal(verdict?.phase, "done");
+  assert.equal(verdict.looked, true);
+  assert.deepEqual(reads, ["a/one"]);
+  assert.equal(benches.scripts.length, 0);
+  assert.equal(await store.usedToday(NOON), 0);
+  assert.deepEqual(verdict.steps.map(({ state, seconds }) => [state, seconds]), [["skipped", null], ["skipped", null]]);
+  assert.equal(verdict.marks?.score, null);
+  assert.deepEqual([verdict.marks?.groups[0]?.max, verdict.issue], [0, null]);
+  assert.match(verdict.words.chest[0], /^\d{1,2}\/60$/);
+  assert.match(verdict.words.summary, /typed nothing/);
+  assert.doesNotMatch(JSON.stringify(verdict.words), /fresh machine|works\b.*fine/);
+  assert.match(writeShape("report.md", verdict)?.text ?? "", /only read[\s\S]*What the README says to type/);
+  assert.match(writeShape("badge.svg", verdict)?.text ?? "", /only read/);
+  for (const kind of ["setup.sh", "workflow.yml", "quickstart.md"]) assert.equal(writeShape(kind, verdict), null, kind);
+  assert.equal((await judge.state()).looks, true);
+  // A real trial must never be answered with something that was only read.
+  assert.equal(await store.findSame("a/one", "c".repeat(40), 0), null);
+});
+
+test("looks has no effect where there is a machine, and no daily limit where there is none", async (t) => {
+  const live = await setup(t, { looks: true });
+  const id = await submit(live.judge, "a/one");
+  await live.judge.idle();
+  assert.equal((await live.judge.get(id))?.looked, undefined);
+  const demo = await setup(t, { mode: "demo", looks: true, daily: 1 });
+  for (const repo of ["a/one", "a/two", "a/three"]) await submit(demo.judge, repo, "visitor");
+  await demo.judge.idle();
+  assert.equal(demo.reads.length, 3);
 });

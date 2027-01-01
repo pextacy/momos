@@ -1,0 +1,248 @@
+/* Only /how. The system is in style.css. */
+
+/* Here every band changes colour, so each needs its own air. */
+main > .block + .block:not(.night) { padding-top: 88px; }
+
+/* What a terminal shows. Like .code, but to be read and not copied. */
+.tape { margin: 0; padding: 16px 20px; border-radius: 12px; background: var(--night); color: var(--night-quiet); font: 14px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tape .typed { color: var(--night-text); font-weight: 600; }
+.tape .typed::before { content: "$ "; color: var(--night-good); }
+.tape .fix { color: var(--night-patch); }
+.tape .wrong { color: var(--night-bad); }
+.tape .right { color: var(--night-good); }
+
+q { quotes: "\201c" "\201d"; }
+.shelf .lead code, .shelf p code { background: var(--paper); }
+
+/* ---------------------------------------------------------------- the trial */
+
+.trial-side { display: none; }
+.trial.live .trial-side { display: block; }
+.trial { margin-top: 56px; }
+
+.trial-step { --knot: 40px; position: relative; padding: 0 0 72px calc(var(--knot) + 28px); counter-increment: trial; scroll-margin-top: 140px; }
+.trial-step:last-child { padding-bottom: 0; }
+/* A thread runs from one step to the next. */
+.trial-step::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--knot) / 2 - 2px); width: 4px; background: repeating-linear-gradient(160deg, #b4cfd0 0 6px, #9fbfc1 6px 9px); }
+.trial-step:last-child::after { bottom: auto; height: 20px; }
+.trial-step::before { content: counter(trial); position: absolute; z-index: 1; top: -4px; left: 0; display: grid; place-items: center; width: var(--knot); height: var(--knot); border: 3px solid var(--yarn); border-radius: 50%; background: var(--paper); color: var(--yarn); font-size: 17px; font-weight: 800; }
+.trial-step > * + * { margin-top: 16px; }
+.trial-step h3 { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.trial-step > p { max-width: 36em; font-size: 17px; }
+.live .reached::before { background: var(--yarn); color: var(--cream); }
+.live .reached:not(.now)::after { background: repeating-linear-gradient(160deg, var(--yarn) 0 6px, #2b7482 6px 9px); }
+
+.trial details pre { background: var(--night); }
+
+.facts { display: grid; gap: 0; max-width: 440px; }
+.facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 9px 0; border-top: 1px solid #b4cfd0; }
+.facts dt { color: #3f5458; }
+.facts dd { font-weight: 600; }
+.facts dd code { padding: 0; background: none; }
+.facts.tools { display: flex; flex-wrap: wrap; gap: 12px 32px; max-width: none; }
+.facts.tools > div { display: block; padding: 0; border: 0; }
+.facts.tools dd { font-family: var(--mono); }
+
+.readme { padding: 14px 0; white-space: normal; background: var(--paper); font-size: 14px; }
+.readme p { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 16px; padding: 4px 20px 4px 14px; border-left: 4px solid transparent; }
+.readme .nr { color: var(--quiet); text-align: right; }
+.readme p code { padding: 0; background: none; }
+.readme em { color: var(--quiet); font: 600 13px/1.7 "Chivo", sans-serif; }
+.readme .take { border-color: var(--green); background: #edf7f1; }
+.readme .take em { color: var(--green); }
+.readme .leave { border-color: var(--edge); background: var(--mist); }
+
+.says { margin-left: 0; margin-right: 0; margin-bottom: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* Each part as wide as its share of the hundred. */
+.sum { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4px; }
+.sum > div { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; background: var(--paper); }
+.sum dt { font-size: 14px; line-height: 1.3; }
+.sum dd { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sum .all { grid-column: 1 / -1; flex-direction: row; align-items: baseline; background: var(--yarn); color: var(--cream); }
+.sum .all dd { font-size: 32px; }
+
+.trial-caption { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.trial-says .actions { margin-top: 14px; }
+.trial-says .button { min-height: 40px; border-color: var(--edge); font-size: 14px; }
+.trial-says .button[aria-disabled="true"] { cursor: default; }
+
+@media (min-width: 901px) {
+  .trial.live { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .trial-side { order: 1; }
+  .trial-stand { position: sticky; top: 96px; }
+  .trial-says { min-height: 110px; margin-top: 20px; text-align: center; }
+  .trial-says .actions { justify-content: center; }
+  .live .trial-step { min-height: 62vh; }
+  .live .trial-step:last-child { min-height: 600px; }
+}
+
+@media (max-width: 900px) {
+  /* The sweater stays in sight, small, under the page's own head. */
+  .trial-side { position: sticky; z-index: 5; top: 98px; margin: 0 -32px 40px; padding: 10px 32px; border-bottom: 1px solid #b4cfd0; background: var(--shelf); }
+  .trial.live .trial-side { display: block; }
+  .trial-stand { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .trial-caption { min-height: 2.7em; font-size: 15px; }
+  .trial-says .actions { margin-top: 8px; }
+  .trial-step { scroll-margin-top: 300px; }
+}
+
+/* ---------------------------------------------------------------- what he refuses */
+
+.refuse { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 80px; }
+.refuse-side > p + p { margin-top: 14px; }
+.refuse-side .block-title { margin-bottom: 24px; }
+.refusals > div { padding: 24px 0; border-top: 1px solid var(--line); }
+.refusals > div:first-child { padding-top: 0; border-top: 0; }
+.refusals dt { max-width: 24em; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+.refusals dd { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; color: var(--quiet); }
+.refusals dd code { padding: 0 0 0 12px; border-left: 3px solid var(--red); border-radius: 0; background: none; color: var(--ink); font-size: 14px; }
+.try { margin-top: 32px; padding: 24px; border-radius: 16px; background: var(--yarn); color: var(--cream); }
+.try label { display: block; margin-bottom: 10px; font-size: 18px; font-weight: 700; }
+.try .field input { font: 15px var(--mono); }
+.try .button { min-height: 48px; border-color: var(--cream); background: var(--cream); color: var(--ink); }
+.try .button:hover { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+.try :focus-visible { outline-color: var(--cream); }
+.try-answer { min-height: 1.3em; margin-top: 16px; color: var(--cream); font-size: 20px; font-weight: 800; line-height: 1.3; }
+.try .note { color: var(--cream); }
+.try .note a { color: inherit; }
+
+/* ---------------------------------------------------------------- how he repairs */
+
+.live .repairs-name { display: none; }
+.repairs-name { margin-top: 32px; font-size: 24px; }
+.repairs { margin-top: 24px; }
+.repair-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; padding: 32px 0; border-top: 1px solid var(--line); }
+.repair-row .tape { align-self: start; }
+.repair-row h4 { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+.repair-row h4 + p { margin-top: 8px; }
+.repair-row p code { background: var(--shelf); }
+/* A patch: darned over the hole. */
+.tries { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: baseline; margin-top: 16px; padding: 12px 16px; border: 2px dashed var(--amber); border-radius: 8px; background: #fff6e3; }
+.tries span { color: var(--amber); font-weight: 700; }
+.repair-row .tries code { padding: 0; background: none; font-size: 14px; }
+.tries.none { display: block; border-color: var(--edge); background: none; color: var(--quiet); }
+.repairs-end { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; padding-top: 32px; border-top: 1px solid var(--ink); }
+.repairs-end strong { display: block; }
+
+/* ---------------------------------------------------------------- the two machines */
+
+.machines { display: grid; grid-template-columns: 124px minmax(0, 1fr) 176px minmax(0, 1fr) 124px; align-items: stretch; margin-top: 72px; }
+.outside { position: relative; align-self: center; padding: 0 28px 0 0; font-size: 14px; line-height: 1.35; }
+.outside strong { display: block; font-size: 18px; }
+.outside::after { content: ""; position: absolute; top: 50%; right: 0; width: 22px; border-top: 3px dotted var(--cream); }
+.from-net { padding: 0 0 0 28px; }
+.from-net::after { right: auto; left: 0; }
+.machine { padding: 28px; border-radius: 16px; background: var(--paper); color: var(--ink); }
+.machine h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; }
+.machine > p { margin-top: 4px; font-weight: 600; }
+.machine ul { margin-top: 20px; }
+.machine li { position: relative; padding: 11px 0 11px 30px; border-top: 1px solid var(--line); }
+.machine li::before { content: ""; position: absolute; left: 0; top: 15px; width: 16px; height: 16px; border: 2px solid var(--green); border-radius: 4px; background: var(--green); }
+.machine code { white-space: nowrap; }
+.machine .no::before { border: 2px dashed var(--red); background: none; }
+.bench { border-radius: 16px; background: var(--night); color: var(--night-text); }
+.bench li { border-color: rgb(255 255 255 / 18%); }
+.bench .yes::before { border-color: var(--night-good); background: var(--night-good); }
+.bench .no::before { border-color: var(--night-bad); }
+.wall { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 28px; margin: -28px 0; }
+.wall .cloth { position: absolute; inset: 0 auto 0 50%; width: 54px; height: 100%; transform: translateX(-50%); }
+.lane { position: relative; padding: 10px 12px; background: var(--cream); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.25; text-align: center; }
+.to-bench { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-right: 22px; }
+.to-judge { clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); padding-left: 22px; }
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: 72px; }
+.why h3 { margin-bottom: 8px; font-size: 20px; }
+
+/* ---------------------------------------------------------------- limits */
+
+/* To scale: the whole width is twelve minutes. */
+.patience { position: relative; display: grid; gap: 6px; }
+.patience > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; padding: 14px 20px; background: var(--shelf); }
+.patience dt { font-weight: 600; }
+.patience dd { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.p-command, .p-repair { width: 33.333%; }
+.patience .p-trial { background: var(--yarn); color: var(--cream); }
+.patience .p-repair { background: #fbe3b4; }
+.limits { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 64px; align-items: start; margin-top: 56px; }
+.counts > div { display: grid; grid-template-columns: 72px 1fr; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.counts dt { order: 1; font-size: 17px; }
+.counts dd { color: var(--yarn); font-size: 40px; font-weight: 900; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.callout h3 { margin-bottom: 6px; font-size: 18px; }
+
+/* ---------------------------------------------------------------- bad luck, and what isn't proven */
+
+.luck { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 72px; align-items: center; }
+.luck:has(.live) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.luck-side { display: none; }
+.luck-side.live { display: block; }
+.luck .block-title { margin-bottom: 20px; }
+.lucks { margin: 24px 0; }
+.lucks li { padding: 14px 0; border-top: 1px solid #b4cfd0; }
+.lucks li:last-child { border-bottom: 1px solid #b4cfd0; }
+.lucks q { font-size: 18px; font-weight: 700; }
+.lucks span { display: block; margin-top: 2px; }
+
+.unproven { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 72px; }
+.unproven h2 { grid-column: 1 / -1; max-width: 12em; font-size: clamp(38px, 6.4vw, 84px); font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+.unproven h3 { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 20px; }
+.unproven li { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.unproven .actions { margin-top: 24px; }
+
+/* ---------------------------------------------------------------- sizes */
+
+@media (max-width: 1100px) {
+  .machines { grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); gap: 20px 0; }
+  .from-github { grid-column: 1; grid-row: 1; }
+  .from-net { grid-column: 3; grid-row: 1; }
+  .outside { align-self: end; padding: 0 0 26px; }
+  .outside::after, .from-net::after { top: auto; right: auto; bottom: -14px; left: 28px; width: 0; height: 32px; border-top: 0; border-left: 3px dotted var(--cream); }
+  .outside { padding-left: 28px; }
+  .wall, .machine { grid-row: 2; }
+}
+
+@media (max-width: 900px) {
+  .refuse, .luck:has(.live), .limits { grid-template-columns: minmax(0, 1fr); }
+  .repair-row, .repairs-end { grid-template-columns: minmax(0, 1fr); }
+  .luck-side .stage { max-width: 400px; }
+}
+
+@media (max-width: 760px) {
+  .machines { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .machines > * { grid-column: 1; grid-row: auto; }
+  .outside { padding-bottom: 20px; }
+  .outside::after, .from-net::after { bottom: 0; height: 16px; }
+  .from-net { padding: 24px 0 0 28px; }
+  .from-net::after { top: 4px; bottom: auto; }
+  .wall { flex-direction: row; gap: 12px; margin: 0 -20px; padding: 24px 20px; }
+  .wall .cloth { inset: 50% 0 auto; width: 100%; height: 44px; transform: translateY(-50%); }
+  .lane { flex: 1; }
+  .to-bench { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px)); padding: 10px 10px 20px; }
+  .to-judge { clip-path: polygon(50% 0, 100% 12px, 100% 100%, 0 100%, 0 12px); padding: 20px 10px 10px; }
+  .why, .unproven { grid-template-columns: minmax(0, 1fr); }
+  .why { margin-top: 48px; }
+  .patience > div { padding: 12px 10px; }
+  .patience dt { font-size: 14px; }
+  .patience dd { font-size: 17px; white-space: nowrap; }
+}
+
+@media (max-width: 640px) {
+  main > .block + .block:not(.night) { padding-top: 56px; }
+  .trial-step { --knot: 32px; padding-left: calc(var(--knot) + 16px); padding-bottom: 56px; }
+  .trial-step h3 { font-size: 22px; }
+  .trial-side { margin: 0 -20px 32px; padding: 8px 20px; }
+  .trial-stand { grid-template-columns: 124px minmax(0, 1fr); gap: 14px; }
+  .readme p { grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; padding: 4px 10px 4px 6px; }
+  .readme em { grid-column: 2; }
+  .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tape { padding: 14px 16px; font-size: 13px; }
+  .tries { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trial-step::before { transition: background-color 0.25s, color 0.25s; }
+}
+
+@media (forced-colors: active) {
+  .tape, .machine, .lane, .try { border: 1px solid; }
+  .machine li::before, .patience > div { forced-color-adjust: none; }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check a README - Momos</title>
+  <meta name="description" content="Paste a README and see which commands Momos would type and which points it would lose.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/read.css">
+  <script type="module" src="/read.js"></script>
+</head>
+<body class="yarn-forest">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" data-local>Momos</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/sweaters">Sweaters</a>
+        <a href="/read" aria-current="page">Check a README</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="button primary small go" href="/" data-local>Judge a repo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap page-head-grid">
+        <div>
+          <h1>Check a README before a stranger does</h1>
+          <p class="lead">Paste it below. Momos lists the commands he would type, the ones he would leave alone, and the points it would lose.</p>
+        </div>
+        <canvas class="cloth" data-size="10" data-fixed data-cloth="[{&quot;pattern&quot;: &quot;lattice&quot;, &quot;color&quot;: &quot;lime&quot;, &quot;ground&quot;: &quot;forest&quot;, &quot;rows&quot;: 5}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;forest&quot;}, {&quot;word&quot;: &quot;README&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;forest&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;forest&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;ground&quot;: &quot;forest&quot;, &quot;rows&quot;: 4}, {&quot;motif&quot;: &quot;tree&quot;, &quot;color&quot;: &quot;mint&quot;, &quot;ground&quot;: &quot;forest&quot;}]" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <section class="block shelf desk" aria-labelledby="desk-title">
+      <div class="wrap">
+        <div class="desk-head">
+          <h2 id="desk-title">Put the text in. Nothing is run.</h2>
+          <div class="samples" role="group" aria-labelledby="samples-label">
+            <p id="samples-label">Or try an invented one:</p>
+            <button class="button small" type="button" data-sample="good">A good one</button>
+            <button class="button small" type="button" data-sample="faults">One with the usual faults</button>
+            <button class="button small" type="button" data-sample="words">One without commands</button>
+          </div>
+        </div>
+
+        <div class="bench">
+          <form id="reader-form" class="editor" novalidate>
+            <div class="editor-bar">
+              <label id="reader-name" for="reader-text">Your README</label>
+              <input id="reader-file" class="offscreen" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" tabindex="-1" aria-hidden="true">
+              <button id="reader-open" class="button small" type="button">Open a file</button>
+              <button id="reader-clear" class="button small" type="button">Clear</button>
+            </div>
+            <div id="reader-scroller" class="scroller">
+              <div class="paper">
+                <div id="reader-mirror" class="mirror" aria-hidden="true"></div>
+                <textarea id="reader-text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="reader-privacy reader-problem" placeholder="Paste your README here, or drop the file."></textarea>
+              </div>
+            </div>
+            <div class="editor-foot">
+              <p id="reader-note" class="swap" role="status"></p>
+              <p id="reader-problem" class="problem" role="alert"></p>
+              <div class="send">
+                <button id="reader-submit" class="button primary" type="submit">Read it</button>
+                <p id="reader-count" class="count"></p>
+              </div>
+              <p id="reader-privacy" class="privacy">Your text goes to the server of this page, which reads it and answers. It is not kept. <a href="#private">More about that</a></p>
+            </div>
+          </form>
+
+          <section id="reading" class="reading-pane" aria-labelledby="reading-title">
+            <h2 id="reading-title" class="offscreen">What he makes of it</h2>
+            <p id="reading-status" class="offscreen" role="status"></p>
+            <p id="reading-stale" class="stale" hidden>You changed the text since. Read it again to get the lines right.</p>
+            <div id="reading-body">
+              <div class="nothing">
+                <canvas id="reading-blank" class="blank" aria-hidden="true"></canvas>
+                <div>
+                  <p class="nothing-title">He hasn't read anything yet.</p>
+                  <p>When he has, this side shows each command with its line, what he takes the project for, and what to change.</p>
+                  <noscript><p>This needs JavaScript. The version for the command line, further down, doesn't.</p></noscript>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="block open" aria-labelledby="limits-title">
+      <div class="wrap">
+        <h2 id="limits-title" class="block-title">Reading is not typing</h2>
+        <p class="lead">A command can look fine and still fail. This page sees only the text, so it can't tell you whether anything works.</p>
+        <div class="table-box" tabindex="0" role="group" aria-labelledby="limits-title">
+          <table class="table ways">
+            <thead>
+              <tr><td></td><th scope="col">Pasted here</th><th scope="col">A folder, on your computer</th><th scope="col">A trial on a fresh machine</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Finds the commands</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Types them <span>40 points</span></th><td class="no">No</td><td class="no">No</td><td>Yes, and repairs what fails if he can</td></tr>
+              <tr><th scope="row">Judges the README <span>20 points</span></th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Judges the repo <span>20 points</span></th><td class="no">No, he has no list of files</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Judges it by what it is <span>20 points</span></th><td>Only what the text shows</td><td>Most of it</td><td>Yes</td></tr>
+              <tr><th scope="row">Needs</th><td>This page</td><td>Node.js and his code</td><td>A Momos with a Sprites token</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="after">Without a token he runs in demo mode: he reads a public repo on GitHub, types nothing, and leaves the 40 points open. <a href="/scoring">How the points are given</a></p>
+      </div>
+    </section>
+
+    <section class="block dyed" aria-labelledby="alone-title">
+      <div class="wrap alone">
+        <div>
+          <h2 id="alone-title" class="block-title">What he leaves alone</h2>
+          <p class="lead">A command he doesn't type costs nothing and earns nothing. These are all his reasons.</p>
+        </div>
+        <dl class="reasons">
+          <div><dt>It has a blank in it</dt><dd><code>export API_KEY=your-key-here</code> He won't guess what goes there.</dd></div>
+          <div><dt>It is for another computer</dt><dd><code>brew install redis</code> The fresh machine runs Linux.</dd></div>
+          <div><dt>It opens a window</dt><dd><code>code .</code> There is nobody in front of the machine.</dd></div>
+          <div><dt>It changes something elsewhere</dt><dd><code>git push origin main</code> Pushing, publishing and deploying are yours to do.</dd></div>
+          <div><dt>It is too long</dt><dd>More than 2,000 bytes is not a command, it is a novel.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="private" class="block open" aria-labelledby="private-title">
+      <div class="wrap private">
+        <div class="prose">
+          <h2 id="private-title" class="block-title">Where your text goes</h2>
+          <p>Opening a file only puts it into the editor. It leaves your computer when you press "Read it".</p>
+          <p>Then this page sends the text to the Momos server it came from, and to nobody else. The server reads it in memory, sends back the answer and forgets it. It writes no copy to disk, and no AI sees it.</p>
+          <p>To allow twenty readings a minute and no more, the server remembers your address for a while. It doesn't remember the text.</p>
+        </div>
+        <div>
+          <h3>Or keep it on your computer</h3>
+          <p>The command line version does the same without a server. It also sees the files next to the README, so it can judge the licence, the lockfile and the tests. In the folder of Momos, with the path to your project:</p>
+          <pre class="code">node src/terminal.ts read ../my-project</pre>
+          <p>To fail when fewer than 80 percent of those marks are there:</p>
+          <pre class="code">node src/terminal.ts read ../my-project --min 80</pre>
+          <p><a href="/docs#terminal">Every option of the command line</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">Momos</p>
+        <p>The Greek god of mockery, now reading READMEs. He mocks the repo, never the person.</p>
+      </div>
+      <nav aria-label="Try him"><h2>Try him</h2>
+        <a href="/">Judge a repo</a>
+        <a href="/read">Check a README</a>
+        <a href="/sweaters">Look at sweaters</a>
+      </nav>
+      <nav aria-label="Understand him"><h2>Understand him</h2>
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

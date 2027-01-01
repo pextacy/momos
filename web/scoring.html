@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoring - Momos</title>
+  <meta name="description" content="The 100 points of Momos: what earns them, what costs them, and what he asks of each kind of project.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/scoring.css">
+  <script type="module" src="/scoring.js"></script>
+</head>
+<body class="yarn-plum">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" data-local>Momos</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/how">How it works</a>
+        <a href="/scoring" aria-current="page">Scoring</a>
+        <a href="/sweaters">Sweaters</a>
+        <a href="/read">Check a README</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="button primary small go" href="/" data-local>Judge a repo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap page-head-grid">
+        <div>
+          <h1>Where the points come from</h1>
+          <p class="lead">80 of the 100 are the same for every repo. The last 20 depend on what yours is. Every point he takes comes with a reason and a way to get it back.</p>
+        </div>
+        <canvas class="cloth" data-size="10" data-fixed data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;ground&quot;: &quot;plum&quot;, &quot;rows&quot;: 4}, {&quot;plain&quot;: 2, &quot;ground&quot;: &quot;plum&quot;}, {&quot;word&quot;: &quot;100&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;plum&quot;}, {&quot;plain&quot;: 2, &quot;ground&quot;: &quot;plum&quot;}, {&quot;motif&quot;: &quot;reindeer&quot;, &quot;color&quot;: &quot;lime&quot;, &quot;ground&quot;: &quot;plum&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;ground&quot;: &quot;plum&quot;, &quot;rows&quot;: 4}]" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <section class="block" aria-labelledby="split-title">
+      <div class="wrap split">
+        <div class="split-words">
+          <h2 class="block-title" id="split-title">One row, one point</h2>
+          <p class="lead">The cloth has 100 rows. You can count them.</p>
+        </div>
+        <canvas id="split-cloth" class="cloth" role="img" aria-label="A knitted cloth of 100 rows in four colours: 40 rows, then three times 20."></canvas>
+        <ol class="split-list">
+          <li class="works"><p class="big">40</p><div><h3><a href="#commands">The commands work</a></h3><p>He types what the README says, in order, on a fresh machine. One line can cost you most of it: if the second of four commands stays broken, 10 of the 40 are left, because he can't go on.</p></div></li>
+          <li class="readme"><p class="big">20</p><div><h3><a href="#readme">The README explains itself</a></h3><p>What it is, what it needs, how to start it, and what you get. Five points each.</p></div></li>
+          <li class="repo"><p class="big">20</p><div><h3><a href="#repo">The repo is in order</a></h3><p>A licence, a lockfile, a test, and nothing in git that shouldn't be there.</p></div></li>
+          <li class="life"><p class="big">20</p><div><h3><a href="#kinds-title">It keeps its own promises</a></h3><p>Four questions picked for a game, a library, a smart contract or whatever it is.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block shelf" id="commands" aria-labelledby="commands-title">
+      <div class="wrap">
+        <h2 class="block-title" id="commands-title">The 40 points for the commands</h2>
+        <p class="lead">Every command that counts has the same weight. One that works earns its full share, one that needed a repair earns a quarter of it. Set what happens to each and watch the wool.</p>
+        <div id="calc" class="calc" hidden>
+          <div class="calc-look">
+            <div class="stage">
+              <canvas id="calc-sweater" class="sweater" role="img" aria-label="Momos in an ugly knitted sweater."></canvas>
+              <canvas id="calc-face" class="face" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div class="calc-form">
+            <div id="calc-presets" class="presets" role="group" aria-label="Begin with">
+              <button class="switch" type="button" data-preset="perfect" aria-pressed="false">All work</button>
+              <button class="switch" type="button" data-preset="tool" aria-pressed="false">Missing tool</button>
+              <button class="switch" type="button" data-preset="repair" aria-pressed="false">One repair</button>
+              <button class="switch" type="button" data-preset="halfway" aria-pressed="false">Breaks late</button>
+              <button class="switch" type="button" data-preset="doorstep" aria-pressed="false">Breaks early</button>
+            </div>
+            <div id="calc-rows"></div>
+            <div class="count" role="group" aria-label="Number of commands">
+              <button id="calc-less" class="button small" type="button">One command less</button>
+              <button id="calc-more" class="button small" type="button">One command more</button>
+            </div>
+          </div>
+          <div class="calc-answer" role="status">
+            <p id="calc-got" class="calc-got"></p>
+            <div>
+              <p id="calc-sum" class="calc-sum"></p>
+              <p id="calc-reason" class="calc-reason"></p>
+              <p id="calc-best"></p>
+            </div>
+          </div>
+        </div>
+        <div class="table-box" role="region" aria-label="What a command is worth" tabindex="0">
+          <table class="table worth">
+            <thead><tr><th scope="col">What happened</th><th scope="col">It earns</th><th scope="col">On the sweater</th><th scope="col">Good to know</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">It works</th><td>its full share</td><td>whole wool</td><td>It ended without an error, or it is a server and its port answers.</td></tr>
+              <tr><th scope="row">Only a tool was missing</th><td>its full share</td><td>a patch</td><td>He installs the tool and goes on. The command was right, so the README pays instead: 5 points, once, for not naming it.</td></tr>
+              <tr><th scope="row">It works after a repair</th><td>a quarter of its share</td><td>a patch</td><td>He tells you the repair only if the command then worked.</td></tr>
+              <tr><th scope="row">It stays broken</th><td>nothing</td><td>a hole</td><td>He stops here.</td></tr>
+              <tr><th scope="row">He never got there</th><td>nothing</td><td>plain grey yarn</td><td>Everything after a command that stayed broken. It still counts, so the first broken line is the dearest one.</td></tr>
+              <tr><th scope="row">Not typed, or not judged</th><td>it leaves the sum</td><td>plain grey yarn</td><td>The others share the 40 points among them.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">He types at most 10 commands. A README without a single one gets 0 of 40.</p>
+      </div>
+    </section>
+
+    <section class="block" id="readme" aria-labelledby="readme-title">
+      <div class="wrap">
+        <h2 class="block-title" id="readme-title">A README this short gets all 20</h2>
+        <p class="lead">Four things, five points each, and no prize for length. Take one out to see what he says. The pancakes are invented.</p>
+        <div class="grade">
+          <figure class="paper">
+            <figcaption><span>README.md</span><strong id="sample-points" role="status">20 of 20</strong></figcaption>
+            <div class="paper-text">
+              <p class="title"># Pancake Planner</p>
+              <p data-piece="what">Plans a pancake breakfast for any number of hungry people, down to the last egg.</p>
+              <div data-piece="needs"><p class="title">## Requirements</p><p>Node.js 22 or newer.</p></div>
+              <p class="title">## Run it</p>
+              <p data-piece="commands">```sh<br>npm ci<br>npm start<br>```</p>
+              <p data-piece="result">Then open http://localhost:3000. You should see one large pancake.</p>
+            </div>
+          </figure>
+          <ol class="asks">
+            <li>
+              <div class="ask-head"><h3>Say what it is</h3><button class="button small" type="button" data-take="what" aria-pressed="false" aria-label="Take it out: Say what it is" hidden>Take it out</button></div>
+              <p>It needs about 30 characters of plain prose near the top. Badges, links and headings don't count.</p>
+              <p class="if-in"><strong class="good">5 points</strong> It says what this is in the first lines.</p>
+              <p class="if-out"><strong class="bad">0 points</strong> The first lines don't say what this is. <span class="advice">Say in two sentences what this is, before the badges.</span></p>
+            </li>
+            <li>
+              <div class="ask-head"><h3>Name what must be there first</h3><button class="button small" type="button" data-take="needs" aria-pressed="false" aria-label="Take it out: Name what must be there first" hidden>Take it out</button></div>
+              <p>A version such as Node.js 22, a heading such as Requirements, or a sentence with “you need”. Lost as well if he had to install a tool that the README never mentions.</p>
+              <p class="if-in"><strong class="good">5 points</strong> It names what must be installed first.</p>
+              <p class="if-out"><strong class="bad">0 points</strong> It doesn't say what must be installed first. <span class="advice">Name what must be installed first, with versions.</span></p>
+            </li>
+            <li>
+              <div class="ask-head"><h3>Put the commands in a code block</h3><button class="button small" type="button" data-take="commands" aria-pressed="false" aria-label="Take it out: Put the commands in a code block" hidden>Take it out</button></div>
+              <p>He can find a command in the middle of a sentence too, and will type it. This mark is for the block.</p>
+              <p class="if-in"><strong class="good">5 points</strong> The commands are in a code block, ready to copy.</p>
+              <p class="if-out"><strong class="bad">0 points</strong> There are no commands in a code block. <span class="advice">Put the commands in a code block, so they can be copied.</span></p>
+            </li>
+            <li>
+              <div class="ask-head"><h3>Show what you get</h3><button class="button small" type="button" data-take="result" aria-pressed="false" aria-label="Take it out: Show what you get" hidden>Take it out</button></div>
+              <p>A picture that isn't a badge or a logo, an address, a block of output, or “you should see”.</p>
+              <p class="if-in"><strong class="good">5 points</strong> It shows what you get at the end.</p>
+              <p class="if-out"><strong class="bad">0 points</strong> It doesn't show what you get at the end. <span class="advice">Show what you get at the end: a picture, an address, a line of output.</span></p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block night" id="repo" aria-labelledby="repo-title">
+      <div class="wrap">
+        <h2 class="block-title" id="repo-title">Four files decide the next 20</h2>
+        <p class="lead">He doesn't open them. GitHub tells him the licence, and the list of files tells him the rest. Three should be there, one should not. Five points each.</p>
+        <dl class="files-big">
+          <div class="file">
+            <dt><code>LICENSE</code></dt>
+            <dd><h3>A licence</h3><p>Any licence GitHub finds. One it doesn't recognise counts too.</p></dd>
+            <dd class="without"><p>Without it: “No licence.”</p><p>Add a LICENSE file. Without one nobody may use this.</p></dd>
+          </div>
+          <div class="file">
+            <dt><code>package-lock.json</code></dt>
+            <dd><h3>A lockfile</h3><p>Asked of npm, Cargo, Bundler and Python projects. A requirements.txt counts as its own lockfile. With nothing to pin, you get the points.</p></dd>
+            <dd class="without"><p>Without it: “package.json has no lockfile.”</p><p>Commit the lockfile, so everybody installs the same thing.</p></dd>
+          </div>
+          <div class="file">
+            <dt><code class="gone">.env</code></dt>
+            <dd><h3>Nothing in git that shouldn't be there</h3><p>He looks for .env and .env.local, node_modules, __pycache__, .venv and .DS_Store.</p></dd>
+            <dd class="without"><p>If it is there: “.env is in git.”</p><p>Remove .env from git and add it to .gitignore.</p></dd>
+          </div>
+          <div class="file">
+            <dt><code>tests/</code></dt>
+            <dd><h3>A test</h3><p>One is enough: a file in a folder such as tests, or a name such as login.test.js. He looks for the file and doesn't judge what is in it. Rust projects get the points without one, because Rust often keeps tests inside the code.</p></dd>
+            <dd class="without"><p>Without it: “No tests.”</p><p>Add one test, even a small one.</p></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="kinds-title">
+      <div class="wrap">
+        <h2 class="block-title" id="kinds-title">The last 20 depend on what it is</h2>
+        <div class="prose kinds-words">
+          <p>He works out what the repo is from its file names, the first lines of its README and its description on GitHub. There are 17 kinds he knows. Then he asks what you would ask of such a thing.</p>
+          <p>He goes down a list and stops at four questions, five points each. What doesn't apply, or can't be checked, is not asked and makes room for the next one.</p>
+        </div>
+        <noscript><p class="callout">The list of kinds needs JavaScript. The rules themselves are in <code>src/project.ts</code>.</p></noscript>
+        <div id="kinds" class="kinds" hidden>
+          <div id="kind-tabs" class="tabs kind-tabs" role="tablist" aria-label="Kinds of project"></div>
+          <div id="kind-panel" class="kind-panel" role="tabpanel" aria-labelledby="kinds-title" tabindex="0">
+            <h3 id="kind-title">He takes it for a web app</h3>
+            <p class="kind-knows"><strong>He knows it by:</strong> <span id="kind-knows"></span></p>
+            <fieldset id="kind-facts" class="kind-facts"><legend>What is true of yours?</legend></fieldset>
+            <ol id="kind-four" class="kind-four" aria-live="polite"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block dyed" aria-labelledby="chest-title">
+      <div class="wrap">
+        <h2 class="block-title" id="chest-title">What he knits on the chest</h2>
+        <p class="lead">The score goes on the first line, and the word that fits it on the second.</p>
+        <ol class="scarf">
+          <li class="scarf-shame"><canvas class="cloth" data-size="5" data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;pink&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;word&quot;: &quot;SHAME&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;motif&quot;: &quot;skull&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;pink&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;maroon&quot;}]" aria-hidden="true"></canvas><p><strong>SHAME</strong> 0 to 39</p></li>
+          <li class="scarf-oh"><canvas class="cloth" data-size="5" data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;brown&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;brown&quot;}, {&quot;word&quot;: &quot;OH NO&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;brown&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;brown&quot;}, {&quot;motif&quot;: &quot;bug&quot;, &quot;color&quot;: &quot;mint&quot;, &quot;ground&quot;: &quot;brown&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;brown&quot;}]" aria-hidden="true"></canvas><p><strong>OH NO</strong> 40 to 69</p></li>
+          <li class="scarf-meh"><canvas class="cloth" data-size="5" data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;lime&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;olive&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;olive&quot;}, {&quot;word&quot;: &quot;MEH&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;olive&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;olive&quot;}, {&quot;motif&quot;: &quot;computer&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;ground&quot;: &quot;olive&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;lime&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;olive&quot;}]" aria-hidden="true"></canvas><p><strong>MEH</strong> 70 to 84</p></li>
+          <li class="scarf-fine"><canvas class="cloth" data-size="5" data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;forest&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;forest&quot;}, {&quot;word&quot;: &quot;FINE&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;forest&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;forest&quot;}, {&quot;motif&quot;: &quot;heart&quot;, &quot;color&quot;: &quot;pink&quot;, &quot;ground&quot;: &quot;forest&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;forest&quot;}]" aria-hidden="true"></canvas><p><strong>FINE</strong> 85 to 99</p></li>
+          <li class="scarf-wow"><canvas class="cloth" data-size="5" data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;word&quot;: &quot;WOW&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;motif&quot;: &quot;reindeer&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;petrol&quot;}]" aria-hidden="true"></canvas><p><strong>WOW</strong> 100</p></li>
+        </ol>
+        <div class="shrug">
+          <canvas class="cloth" data-size="5" data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;mint&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;navy&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;navy&quot;}, {&quot;word&quot;: &quot;SHRUG&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;navy&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;navy&quot;}, {&quot;motif&quot;: &quot;ghost&quot;, &quot;color&quot;: &quot;pink&quot;, &quot;ground&quot;: &quot;navy&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;mint&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;navy&quot;}]" aria-hidden="true"></canvas>
+          <p><strong>?/100 SHRUG</strong> is for a repo where he couldn't judge a single command fairly. That isn't a bad score. It is none.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="free-title">
+      <div class="wrap">
+        <h2 class="block-title" id="free-title">What never costs a point</h2>
+        <div class="free">
+          <div>
+            <h3>His bad luck</h3>
+            <blockquote><p>“I lost sight of it. My fault, so it doesn't count.”</p></blockquote>
+            <p>The network fails, his machine gives up, or a command takes longer than 4 minutes. The whole trial may take 12 minutes, and what he doesn't get to in that time isn't counted.</p>
+          </div>
+          <div>
+            <h3>What he couldn't see</h3>
+            <blockquote><p>“GitHub wouldn't show me the commits, so you get these.”</p></blockquote>
+            <p>If GitHub hides the commits, or the list of files is too long to be shown whole, the points he can't check are yours. If a command runs on and never opens a port, he can't say, so it doesn't count.</p>
+          </div>
+          <div>
+            <h3>Keys he doesn't have</h3>
+            <blockquote><p>“It needs an API key, and I don't have one.”</p></blockquote>
+            <p>If the README names the key or the account it needs, he leaves the command out of the sum and goes on.</p>
+          </div>
+          <div>
+            <h3>What he won't type</h3>
+            <blockquote><p>“It has a blank to fill in, and I won't guess.”</p></blockquote>
+            <p>The same goes for commands that open a window, are for another kind of computer, or change something outside his machine.</p>
+          </div>
+        </div>
+        <div class="callout but">
+          <h3>But these do cost</h3>
+          <ul>
+            <li>A key that the README never mentions. Then the failure counts, and it is the README's doing.</li>
+            <li>Every command he would have typed after the one that stayed broken. He never got there.</li>
+            <li>An error he doesn't recognise. He says so, but it did fail.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block shelf" aria-labelledby="sixty-title">
+      <div class="wrap sixty">
+        <div class="prose">
+          <h2 class="block-title" id="sixty-title">Without a machine it is a sum out of 60</h2>
+          <p>In demo mode he has no fresh machine. He reads your repo from GitHub for real: the README, the list of files, a year of commits. He types nothing, so the 40 points for the commands are neither won nor lost. They stay open.</p>
+          <p>The word on the chest then goes by the share. 45 out of 60 is 75 percent, so it says MEH.</p>
+          <p>Questions that need a typed command aren't asked either: whether the figures match, whether the port answers, whether the tests pass. Something else takes their place.</p>
+          <p>The three recorded examples do have a score out of 100. They are invented projects, and their commands ran on a laptop.</p>
+          <p class="actions"><a class="button primary" href="/">Judge a repo</a> <a class="button" href="/read">Check a README first</a></p>
+        </div>
+        <div class="sixty-cloth" role="img" aria-label="A cloth with 40 grey rows that are still open, and 60 knitted rows.">
+          <canvas class="cloth" data-size="6" data-cloth="[{&quot;plain&quot;: 14, &quot;ground&quot;: &quot;#7f9295&quot;}, {&quot;word&quot;: &quot;OPEN&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;#7f9295&quot;}, {&quot;plain&quot;: 17, &quot;ground&quot;: &quot;#7f9295&quot;}, {&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;mint&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;word&quot;: &quot;20&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 5, &quot;ground&quot;: &quot;petrol&quot;}, {&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;word&quot;: &quot;20&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;rows&quot;: 5, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;lime&quot;, &quot;rows&quot;: 4, &quot;ground&quot;: &quot;forest&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;forest&quot;}, {&quot;word&quot;: &quot;20&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;forest&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;forest&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;rows&quot;: 5, &quot;ground&quot;: &quot;forest&quot;}]" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">Momos</p>
+        <p>The Greek god of mockery, now reading READMEs. He mocks the repo, never the person.</p>
+      </div>
+      <nav aria-label="Try him"><h2>Try him</h2>
+        <a href="/">Judge a repo</a>
+        <a href="/read">Check a README</a>
+        <a href="/sweaters">Look at sweaters</a>
+      </nav>
+      <nav aria-label="Understand him"><h2>Understand him</h2>
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

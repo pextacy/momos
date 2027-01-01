@@ -129,12 +129,13 @@ export function lineLink(verdict, line) {
 }
 
 export function postText(verdict, address) {
+  if (verdict.looked) return `Momos read ${verdict.repo} and typed nothing. ${verdict.words.chest.join(" ")}: "${verdict.words.headline}" ${address}`;
   return `Momos typed the README of ${verdict.repo} into ${verdict.example ? "a computer, as a recorded example" : "a fresh machine"}. ${verdict.words.chest.join(" ")}: "${verdict.words.headline}" ${address}`;
 }
 
 export function badgeMarkdown(verdict, origin) {
   const score = verdict.marks?.score ?? null;
-  return `[![Momos: ${score === null ? "no score" : `${score}/100`}](${origin}/api/verdicts/${verdict.id}/badge.svg)](${origin}/v/${verdict.id})`;
+  return `[![Momos: ${verdict.looked ? `${verdict.words.chest[0]}, only read` : score === null ? "no score" : `${score}/100`}](${origin}/api/verdicts/${verdict.id}/badge.svg)](${origin}/v/${verdict.id})`;
 }
 
 /** What each file is good for. The order is the order on the page. */
@@ -252,7 +253,7 @@ export function createSnow(canvas) {
     const [width, height] = [window.innerWidth, window.innerHeight];
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "rgb(255 255 255 / 85%)";
+    ctx.fillStyle = "rgb(150 178 184 / 45%)";
     ctx.beginPath();
     for (const flake of flakes) {
       flake.y += (time * (18 + flake.size * 9)) / height;

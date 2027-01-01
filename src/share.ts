@@ -2,7 +2,7 @@
 // The verdict holds a stranger's text. Each shape escapes it in its own way, in one place.
 // Only what he has seen working goes into anything that somebody may run.
 
-import type { FileKind, Marks, Step, Verdict } from "./types.ts";
+import type { FileKind, Step, Verdict } from "./types.ts";
 import { clean, fence, oneLine, prose, sentence } from "./words.ts";
 
 type Shape = {
@@ -41,7 +41,9 @@ export function writeShape(kind: string, verdict: Verdict): { type: string; file
 export const shapesOf = (verdict: Verdict): FileKind[] =>
   (Object.keys(SHAPES) as FileKind[]).filter((kind) => writeShape(kind, verdict) !== null);
 
-const scoreText = (marks: Marks | null): string => (typeof marks?.score === "number" ? `${marks.score}/100` : "no score");
+/** What he only read has points, but no score: the commands are not in it. */
+const scoreText = ({ marks, looked, words }: Verdict): string =>
+  looked ? `${words.chest[0]}, only read` : typeof marks?.score === "number" ? `${marks.score}/100` : "no score";
 
 // ---------------------------------------------------------------- pictures
 
@@ -64,7 +66,7 @@ function colourOf(score: number | null): string {
 
 function badge(verdict: Verdict): string {
   const score = verdict.marks?.score ?? null;
-  const value = `${scoreText(verdict.marks)} ${verdict.words.chest[1]}`;
+  const value = verdict.looked ? scoreText(verdict) : `${scoreText(verdict)} ${verdict.words.chest[1]}`;
   const [left, right] = [58, 18 + value.length * 7];
   const label = escapeMarkup(`Momos: ${value}`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${left + right}" height="22" role="img" aria-label="${label}">
@@ -152,12 +154,12 @@ const stateText = (step: Step): string =>
 
 function report(verdict: Verdict): string {
   const parts = [
-    `# ${prose(verdict.repo)}: ${scoreText(verdict.marks)}`,
+    `# ${prose(verdict.repo)}: ${scoreText(verdict)}`,
     `**${prose(verdict.words.headline)}** ${prose(verdict.words.summary)}`,
     `Judged by Momos${verdict.finishedAt ? ` on ${verdict.finishedAt.slice(0, 10)}` : ""}${verdict.sha ? `, at commit \`${verdict.sha.slice(0, 12)}\`` : ""}.`,
   ];
   if (verdict.example) parts.push(prose(verdict.example.note));
-  if (verdict.steps.length > 0) parts.push("## What he typed");
+  if (verdict.steps.length > 0) parts.push(verdict.looked ? "## What the README says to type" : "## What he typed");
   for (const step of verdict.steps) {
     parts.push(fence(clean(step.command), "sh"), `Line ${step.line}: ${stateText(step)}.${step.cause ? ` ${prose(step.cause)}` : ""}`);
     if (step.repair) parts.push("This repaired it:", fence(step.repair.commands.map(clean).join("\n"), "sh"));

@@ -13,6 +13,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSpritesBenches, keepAwake } from "./bench.ts";
 import { claudeCritic } from "./critic.ts";
+import { createDockerBenches } from "./docker.ts";
 import { createGithub } from "./github.ts";
 import type { GithubReader } from "./github.ts";
 import { createJudge } from "./queue.ts";
@@ -48,15 +49,27 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 const HTML = "text/html; charset=utf-8";
+const CSS = "text/css; charset=utf-8";
 const JAVASCRIPT = "text/javascript; charset=utf-8";
+
+/** Each has a page, a style sheet and a script of its own, all under its name in web/. */
+export const PAGES = ["how", "scoring", "sweaters", "read", "docs"] as const;
 
 /** The only addresses that lead to a file. The font names are checked by a pattern instead. */
 const FILES = new Map<string, { file: string; type: string }>([
   ["/", { file: "index.html", type: HTML }],
-  ["/style.css", { file: "style.css", type: "text/css; charset=utf-8" }],
+  ["/style.css", { file: "style.css", type: CSS }],
   ["/app.js", { file: "app.js", type: JAVASCRIPT }],
   ["/momos.js", { file: "momos.js", type: JAVASCRIPT }],
   ["/sweater.js", { file: "sweater.js", type: JAVASCRIPT }],
+  ["/home.css", { file: "home.css", type: CSS }],
+  ["/kit.js", { file: "kit.js", type: JAVASCRIPT }],
+  ...PAGES.flatMap((name): [string, { file: string; type: string }][] => [
+    [`/${name}`, { file: `${name}.html`, type: HTML }],
+    [`/${name}.css`, { file: `${name}.css`, type: CSS }],
+    [`/${name}.js`, { file: `${name}.js`, type: JAVASCRIPT }],
+  ]),
+  ["/terminal.js", { file: "terminal.js", type: JAVASCRIPT }],
   ["/extras.js", { file: "extras.js", type: JAVASCRIPT }],
   ["/icon.svg", { file: "icon.svg", type: "image/svg+xml; charset=utf-8" }],
   ["/manifest.webmanifest", { file: "manifest.webmanifest", type: "application/manifest+json; charset=utf-8" }],
@@ -158,6 +171,11 @@ export function createApp(options: AppOptions): Server {
       requireMethod(req, ["GET", "HEAD"]);
       return sendFile(req, res, `fonts/${font[1]}.woff2`, "font/woff2");
     }
+    const knitted = /^\/knitted\/(example-[a-z-]{1,60})\.webp$/.exec(path);
+    if (knitted) {
+      requireMethod(req, ["GET", "HEAD"]);
+      return sendFile(req, res, `knitted/${knitted[1]}.webp`, "image/webp");
+    }
     // Somebody mistyped an address in a browser: the page says so, and has a way back.
     const looking = req.method === "GET" && /\btext\/html\b/i.test(req.headers.accept ?? "");
     if (looking && !path.startsWith("/api/")) return sendFile(req, res, "index.html", HTML, 404);
@@ -227,8 +245,8 @@ export function createApp(options: AppOptions): Server {
       res.end();
       return;
     }
-    // Fonts are packed already, and a short file only gets longer.
-    if (content.length > 1000 && !type.startsWith("font/") && takesGzip(req.headers["accept-encoding"])) {
+    // Fonts and photos are packed already, and a short file only gets longer.
+    if (content.length > 1000 && !type.startsWith("font/") && type !== "image/webp" && takesGzip(req.headers["accept-encoding"])) {
       content = packed(etag, content);
       headers["Content-Encoding"] = "gzip";
     }
@@ -426,6 +444,8 @@ export type Settings = {
   mode: Mode;
   /** Null in demo mode, even when one is set. */
   token: string | null;
+  /** The Docker context for trials without Sprites. Null with a token, and in demo mode. */
+  docker: string | null;
   /** Pays for Claude's opinion on a project. Null: he goes without. */
   claudeKey: string | null;
   daily: number;
@@ -437,18 +457,20 @@ export type Settings = {
 /** Reads the environment variables. Pure; throws an Error with a plain sentence for a bad PORT. */
 export function readSettings(env: Record<string, string | undefined>, root: string): Settings {
   const token = env["SPRITES_TOKEN"]?.trim() || null;
-  const mode: Mode = token && env["MOMOS_DEMO"] !== "1" ? "live" : "demo";
+  const docker = token ? null : env["MOMOS_DOCKER"]?.trim() || null;
+  const mode: Mode = (token || docker) && env["MOMOS_DEMO"] !== "1" ? "live" : "demo";
   const daily = env["MOMOS_DAILY"]?.trim() ?? "";
   const port = env["PORT"]?.trim() || "8080";
   if (!/^\d{1,5}$/.test(port) || Number(port) > 65535) throw new Error("PORT must be a number from 0 to 65535.");
   return {
     mode,
     token: mode === "live" ? token : null,
+    docker: mode === "live" ? docker : null,
     claudeKey: mode === "live" ? env["ANTHROPIC_API_KEY"]?.trim() || null : null,
     daily: /^\d{1,4}$/.test(daily) && Number(daily) <= 1000 ? Number(daily) : 8,
     dataDir: resolve(root, env["MOMOS_DATA"]?.trim() || "data"),
     port: Number(port),
-    host: env["HOST"]?.trim() || (mode === "live" ? "0.0.0.0" : "127.0.0.1"),
+    host: env["HOST"]?.trim() || (mode === "live" && token ? "0.0.0.0" : "127.0.0.1"),
   };
 }
 
@@ -480,11 +502,14 @@ async function main(): Promise<void> {
   const judge = createJudge({
     mode: settings.mode,
     daily: settings.daily,
+    looks: settings.mode === "demo" && process.env["MOMOS_OFFLINE"] !== "1",
     store,
     github,
     critic: await claudeCritic(settings.claudeKey).catch(() => null), // the package is optional
-    benches: settings.token ? createSpritesBenches({ token: settings.token }) : null,
-    ...(settings.mode === "live" ? { keepAwake } : {}),
+    benches: settings.token
+      ? createSpritesBenches({ token: settings.token })
+      : settings.docker ? createDockerBenches({ context: settings.docker }) : null,
+    keepAwake: settings.token ? keepAwake : async () => {},
   });
   await judge.start();
 

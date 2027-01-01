@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweaters - Momos</title>
+  <meta name="description" content="How to read a Momos sweater: bands, holes, patches and a year of commits.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sweaters.css">
+  <script type="module" src="/sweaters.js"></script>
+</head>
+<body class="yarn-maroon">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" data-local>Momos</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/sweaters" aria-current="page">Sweaters</a>
+        <a href="/read">Check a README</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="button primary small go" href="/" data-local>Judge a repo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap page-head-grid">
+        <div>
+          <h1>How to read a sweater</h1>
+          <p class="lead">It is ugly on purpose, but not at random. Every hole, patch and bulb stands for something that happened to a README.</p>
+        </div>
+        <canvas class="cloth" data-size="10" data-fixed data-cloth="[{&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;ground&quot;: &quot;maroon&quot;, &quot;rows&quot;: 4}, {&quot;plain&quot;: 2, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;word&quot;: &quot;WEAR&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;plain&quot;: 2, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;motif&quot;: &quot;reindeer&quot;, &quot;color&quot;: &quot;lime&quot;, &quot;ground&quot;: &quot;maroon&quot;}, {&quot;pattern&quot;: &quot;teeth&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;ground&quot;: &quot;maroon&quot;, &quot;rows&quot;: 4}]" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <section class="block" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="wrap">
+        <h2 class="block-title" id="anatomy-title">One of everything that can go wrong</h2>
+        <p class="lead">This one is made up, so that it has each kind of damage once. Each note lights up its place.</p>
+        <div class="anatomy">
+          <div class="specimen-box">
+            <div class="stage" id="specimen">
+              <canvas class="sweater" role="img" aria-label="Momos in a made-up sweater. On the chest: 47/100 OH NO. Below it a calendar, a motif, a whole band, a band with a patch, a grey band and a hole with a loose thread. Lights hang on the hem."></canvas>
+              <canvas class="face" aria-hidden="true"></canvas>
+              <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+            </div>
+          </div>
+          <ul class="notes at-left">
+            <li data-part="wool">
+              <h3>The wool</h3>
+              <p>The repo's name picks it: the colours, the motif and the patterns. The same name always gets the same wool.</p>
+            </li>
+            <li data-part="year">
+              <h3>A year of commits</h3>
+              <p>One column for each week, one stitch for each day, Sunday on top. The brighter the stitch, the more commits.</p>
+            </li>
+            <li data-part="motif">
+              <h3>The motif</h3>
+              <p>One of eight. It means nothing. Every ugly sweater has one.</p>
+            </li>
+            <li data-part="band">
+              <h3>A whole band</h3>
+              <p>Each command from the README gets a band, from top to bottom, ten at most. Whole wool: it worked.</p>
+            </li>
+            <li data-part="patch">
+              <h3>A patch</h3>
+              <p>The command failed, he tried a repair, and the repair worked.</p>
+            </li>
+          </ul>
+          <ul class="notes at-right">
+            <li data-part="chest">
+              <h3>The score and the word</h3>
+              <p>Points out of 100. Below 40 is SHAME, below 70 OH NO, below 85 MEH, below 100 FINE. Only 100 is WOW.</p>
+            </li>
+            <li data-part="grey">
+              <h3>Grey wool</h3>
+              <p>A command that doesn't count, mostly because he didn't type it: it has a blank to fill in, or one before it stayed broken.</p>
+            </li>
+            <li data-part="hole">
+              <h3>A hole</h3>
+              <p>The command failed and stayed broken. A few stitches at the ends hold the sweater together.</p>
+            </li>
+            <li data-part="thread">
+              <h3>A loose thread</h3>
+              <p>Every hole has one. It hangs out as far as the floor.</p>
+            </li>
+            <li data-part="lights">
+              <h3>The lights</h3>
+              <p>One bulb for each command: green works, orange was repaired, grey doesn't count. Broken means the bulb is dead.</p>
+            </li>
+          </ul>
+          <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="block night" id="studio" aria-labelledby="studio-title">
+      <div class="wrap">
+        <h2 class="block-title" id="studio-title">The studio</h2>
+        <p class="lead">Knit one yourself. You decide what broke. Nothing is typed, nobody is judged, and the name stays on this page.</p>
+        <div class="bench">
+          <div class="bench-sweater">
+            <div class="stage" id="studio-stage">
+              <canvas class="sweater" role="img" aria-label="Momos in a made-up sweater."></canvas>
+              <canvas class="face" aria-hidden="true"></canvas>
+            </div>
+            <p class="studio-said" id="studio-said" role="status"></p>
+            <p class="studio-facts" id="studio-facts"></p>
+          </div>
+          <form class="bench-tools" id="studio-form" action="#studio">
+            <noscript><p class="problem">The studio needs JavaScript.</p></noscript>
+            <div class="tool">
+              <label for="studio-name">Name of the repo</label>
+              <input class="text" id="studio-name" value="your-name/your-repo" maxlength="140" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="studio-name-note">
+              <p class="note" id="studio-name-note">Type yours to see the wool it would get.</p>
+            </div>
+            <div class="tool">
+              <div class="row"><label for="studio-score">Score</label><output class="points" id="studio-score-says" for="studio-score">58/100 OH NO</output></div>
+              <input class="slide" id="studio-score" type="range" min="0" max="100" value="58">
+            </div>
+            <div class="tool">
+              <h3>Commands in the README</h3>
+              <ol class="studio-commands" id="studio-commands"></ol>
+              <button class="button" id="studio-add" type="button">Add a command</button>
+            </div>
+            <div class="tool">
+              <label for="studio-year">Commits in the last year</label>
+              <select class="text" id="studio-year">
+                <option value="steady">Most weekdays</option>
+                <option value="weekends">Only at weekends</option>
+                <option value="week">One week, all at once</option>
+                <option value="none">Unknown</option>
+              </select>
+            </div>
+            <div class="tool">
+              <div class="actions">
+                <button class="button" id="studio-dye" type="button">Other yarn</button>
+                <button class="button primary" id="studio-save" type="button">Save the picture</button>
+              </div>
+              <p class="note">The picture says that it was made in the studio. A real score is counted, not chosen.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="block shelf lineup" aria-labelledby="lineup-title">
+      <div class="wrap">
+        <h2 class="block-title" id="lineup-title">Three sweaters that were earned</h2>
+        <p class="lead">The projects are invented, but their commands ran: on a laptop, not on a fresh machine. Each sweater comes from that recording.</p>
+      </div>
+      <ul class="washing">
+        <li>
+          <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 30 100 2"/></svg>
+          <div class="hung" aria-hidden="true"><img src="/knitted/example-tea-timer.webp" loading="lazy" decoding="async" alt="" width="920" height="608"><i class="peg"></i><i class="peg"></i></div>
+          <div class="tag">
+            <h3><a href="/v/example-tea-timer">invented/tea-timer</a></h3>
+            <p class="tag-score">90/100 FINE</p>
+            <p>Three commands, three whole bands. The missing points are for what the sweater can't show: no workflow runs the commands, and the README has no picture.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 30 100 2"/></svg>
+          <div class="hung" aria-hidden="true"><img src="/knitted/example-cookie-swap.webp" loading="lazy" decoding="async" alt="" width="920" height="608"><i class="peg"></i><i class="peg"></i></div>
+          <div class="tag">
+            <h3><a href="/v/example-cookie-swap">invented/cookie-swap</a></h3>
+            <p class="tag-score">60/100 OH NO</p>
+            <p>The first command failed, because package.json and package-lock.json don't agree. He repaired it, hence the patch. The last one has a blank to fill in, so it is grey.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 30 100 2"/></svg>
+          <div class="hung" aria-hidden="true"><img src="/knitted/example-weekend-project.webp" loading="lazy" decoding="async" alt="" width="920" height="608"><i class="peg"></i><i class="peg"></i></div>
+          <div class="tag">
+            <h3><a href="/v/example-weekend-project">invented/weekend-project</a></h3>
+            <p class="tag-score">28/100 SHAME</p>
+            <p>The README says npm run biuld. There is no script called biuld. That is the hole, and he never got to the command after it.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block dyed moods" aria-labelledby="moods-title">
+      <div class="wrap">
+        <h2 class="block-title" id="moods-title">The worse the repo, the better his mood</h2>
+        <ol class="ruler">
+          <li data-from="0">
+            <canvas data-mood="gloat" aria-hidden="true"></canvas>
+            <h3>Gloating</h3>
+            <p>Below 70. This is what he came for.</p>
+          </li>
+          <li data-from="70">
+            <canvas data-mood="shrug" aria-hidden="true"></canvas>
+            <h3>Shrugging</h3>
+            <p>70 to 84, or when he can't give a score at all.</p>
+          </li>
+          <li data-from="85">
+            <canvas data-mood="annoyed" aria-hidden="true"></canvas>
+            <h3>Annoyed</h3>
+            <p>85 to 99. Very little left to mock.</p>
+          </li>
+          <li data-from="100">
+            <canvas data-mood="awe" aria-hidden="true"></canvas>
+            <h3>In awe</h3>
+            <p>All 100 points. He has nothing to say.</p>
+          </li>
+        </ol>
+        <h3 class="moods-more">And without a score</h3>
+        <ul class="faces">
+          <li>
+            <canvas data-mood="smirk" aria-hidden="true"></canvas>
+            <h3>Smirking</h3>
+            <p>On the first page, and when he has only read a repo.</p>
+          </li>
+          <li>
+            <canvas data-mood="watching" aria-hidden="true"></canvas>
+            <h3>Watching</h3>
+            <p>While he types, as long as nothing is broken.</p>
+          </li>
+          <li>
+            <canvas data-mood="horror" aria-hidden="true"></canvas>
+            <h3>Horrified</h3>
+            <p>While he types, when a command breaks. Also when you poke him. Try it in the studio.</p>
+          </li>
+          <li>
+            <canvas data-mood="sorry" aria-hidden="true"></canvas>
+            <h3>Sorry</h3>
+            <p>The trial itself failed, so there is no verdict.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block swatches" aria-labelledby="swatches-title">
+      <div class="wrap">
+        <h2 class="block-title" id="swatches-title">The swatch book</h2>
+        <p class="lead">Everything he can knit with. The repo's name decides what he takes.</p>
+        <div class="book">
+          <h3>Eight motifs, one for each sweater</h3>
+          <ul class="motifs" id="motifs"></ul>
+          <h3>Six patterns for the bands</h3>
+          <ul class="patterns" id="patterns"></ul>
+          <h3>Seven wools for the body</h3>
+          <ul class="wools" id="grounds"></ul>
+          <h3>Nine for everything else</h3>
+          <ul class="wools" id="brights"></ul>
+          <p class="note">Red is missing on purpose. It belongs to the patches.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">Momos</p>
+        <p>The Greek god of mockery, now reading READMEs. He mocks the repo, never the person.</p>
+      </div>
+      <nav aria-label="Try him"><h2>Try him</h2>
+        <a href="/">Judge a repo</a>
+        <a href="/read">Check a README</a>
+        <a href="/sweaters">Look at sweaters</a>
+      </nav>
+      <nav aria-label="Understand him"><h2>Understand him</h2>
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

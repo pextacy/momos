@@ -6,7 +6,7 @@ import type { Marks, Step, Verdict } from "../src/types.ts";
 
 // The page's logic is tested without the sweater, which has its own tests.
 const FAKE_SWEATER =
-  "data:text/javascript,export const createSweater=()=>{},sweaterInput=()=>{},sweaterPicture=()=>{};";
+  "data:text/javascript,export const createSweater=()=>{},sweaterInput=()=>{},sweaterPicture=()=>{},sweaterPlan=()=>{};";
 registerHooks({
   resolve: (specifier, context, next) =>
     specifier === "./sweater.js" && context.parentURL?.endsWith("/web/app.js")
@@ -27,6 +27,7 @@ type App = {
   points(got: number, max: number): string;
   totalText(marks: Marks): string;
   spokenScore(verdict: Verdict): string;
+  pointCells(groups: unknown[]): { group: string; mark: string | null; state: string }[];
   sameSpot(oldRow: unknown, newRow: unknown, focused: unknown): unknown;
 };
 const appAddress = new URL("../web/app.js", import.meta.url).href;
@@ -159,6 +160,30 @@ test("every element the script looks for is in the page", () => {
   for (const id of ids) assert.equal(html.split(`id="${id}"`).length, 2, id);
 });
 
+test("a hundred points are a hundred stitches, and what was not judged is neither kept nor dropped", () => {
+  for (const name of ["cookie-swap", "weekend-project", "tea-timer"]) {
+    const { marks, words } = JSON.parse(read(`../examples/verdicts/example-${name}.json`)) as Verdict;
+    const cells = app.pointCells(marks!.groups);
+    assert.equal(cells.length, 100);
+    assert.equal(cells.filter(({ state }) => state === "got").length, marks!.score, name);
+    assert.ok(cells.every(({ state }) => state !== "open"));
+    // The first page says it in the same words.
+    assert.ok(html.includes(`<span class="score">${words.chest.join(" ")}</span><span class="name">invented/${name}</span>`), name);
+  }
+  const looked = app.pointCells([{ id: "works", marks: [{ id: "commands", got: 0, max: 0 }] }, { id: "repo", marks: [{ id: "tests", got: 5, max: 5 }] }]);
+  const count = (state: string) => looked.filter((cell) => cell.state === state).length;
+  assert.deepEqual([looked.length, count("open"), count("got"), count("lost")], [100, 95, 5, 0]);
+});
+
+test("the bar in a verdict leads to every section of it", () => {
+  const bar = html.match(/<nav id="contents"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  const links = [...bar.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+  const sections = [...html.matchAll(/<section id="([^"]+)" class="block part/g)].map((match) => match[1]);
+  assert.deepEqual(links, sections);
+  // Jumping to one is not another page.
+  assert.match(js, /pathname \+ window\.location\.search !== opened\) open\(false\)/);
+});
+
 test("text contrast is at least 4.5 to 1", () => {
   const colour = (name: string) => {
     const found = css.match(new RegExp(`--${name}: #([0-9a-f]{6})`))?.[1];
@@ -176,14 +201,13 @@ test("text contrast is at least 4.5 to 1", () => {
     const [low = 0, high = 0] = [light(a), light(b)].sort((x, y) => x - y);
     return (high + 0.05) / (low + 0.05);
   };
-  for (const back of ["pink", "pink-dark"]) assert.ok(contrast(colour("plum"), colour(back)) >= 4.5, back);
-  for (const front of ["cream", "butter"]) assert.ok(contrast(colour(front), colour("pine")) >= 4.5, front);
-  for (const back of ["butter", "cream"]) {
-    for (const text of ["plum", "quiet", "red-dark", "green"]) {
+  for (const back of ["paper", "mist"]) {
+    for (const text of ["ink", "quiet", "teal", "teal-dark", "red", "green", "amber"]) {
       const ratio = contrast(colour(text), colour(back));
       assert.ok(ratio >= 4.5, `${text} on ${back}: ${ratio.toFixed(2)}`);
     }
   }
-  assert.ok(contrast("ffffff", colour("red")) >= 4.5);
-  assert.ok(contrast("6d5c70", "ffffff") >= 4.5);
+  for (const text of ["night-text", "night-quiet", "night-good", "night-bad", "night-patch"]) assert.ok(contrast(colour(text), colour("night")) >= 4.5, text);
+  // The edges of fields and buttons need 3 to 1.
+  assert.ok(contrast(colour("edge"), colour("paper")) >= 3);
 });

@@ -542,16 +542,22 @@ test("nobody can hold a connection open by sending slowly", (t) => {
 
 test("settings: demo without a token, and odd values fall back", () => {
   const read = (env: Record<string, string>) => readSettings(env, "/app");
-  assert.deepEqual(read({}), { mode: "demo", token: null, claudeKey: null, daily: 8, dataDir: "/app/data", port: 8080, host: "127.0.0.1" });
+  assert.deepEqual(read({}), { mode: "demo", token: null, docker: null, claudeKey: null, daily: 8, dataDir: "/app/data", port: 8080, host: "127.0.0.1" });
   assert.deepEqual(read({ SPRITES_TOKEN: " t \n", MOMOS_DAILY: "3", MOMOS_DATA: "/var/momos", PORT: "9000" }), {
     mode: "live",
     token: "t",
+    docker: null,
     claudeKey: null,
     daily: 3,
     dataDir: "/var/momos",
     port: 9000,
     host: "0.0.0.0",
   });
+  // Docker instead of Sprites: a whole trial, but only for this computer. A token wins.
+  const docker = read({ MOMOS_DOCKER: "colima-momos" });
+  assert.deepEqual([docker.mode, docker.docker, docker.host], ["live", "colima-momos", "127.0.0.1"]);
+  assert.equal(read({ MOMOS_DOCKER: "x", SPRITES_TOKEN: "t" }).docker, null);
+  assert.equal(read({ MOMOS_DOCKER: "x", MOMOS_DEMO: "1" }).docker, null);
   // Demo mode pays for nothing, whatever keys are around.
   assert.equal(read({ ANTHROPIC_API_KEY: "k" }).claudeKey, null);
   assert.equal(read({ SPRITES_TOKEN: "t", ANTHROPIC_API_KEY: " k " }).claudeKey, "k");
@@ -572,7 +578,7 @@ test("the program starts in demo mode, answers, never prints the token, and stop
   await writeFile(join(dir, "data", "verdicts", `${ID}.json`), JSON.stringify({ ...VERDICT, phase: "typing" }));
   const child = spawn(process.execPath, [fileURLToPath(new URL("../src/server.ts", import.meta.url))], {
     // MOMOS_DEMO wins over the token, so nothing is ever sent to Sprites.
-    env: { PATH: process.env["PATH"], PORT: "0", MOMOS_DEMO: "1", MOMOS_DATA: join(dir, "data"), SPRITES_TOKEN: token },
+    env: { PATH: process.env["PATH"], PORT: "0", MOMOS_DEMO: "1", MOMOS_OFFLINE: "1", MOMOS_DATA: join(dir, "data"), SPRITES_TOKEN: token },
     stdio: ["ignore", "pipe", "pipe"],
   });
   t.after(() => child.kill("SIGKILL"));

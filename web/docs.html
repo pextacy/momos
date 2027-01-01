@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs - Momos</title>
+  <meta name="description" content="Run Momos yourself: setup, command line, settings and API.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/docs.css">
+  <script type="module" src="/docs.js"></script>
+</head>
+<body class="yarn-navy">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" data-local>Momos</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/sweaters">Sweaters</a>
+        <a href="/read">Check a README</a>
+        <a href="/docs" aria-current="page">Docs</a>
+      </nav>
+      <a class="button primary small go" href="/" data-local>Judge a repo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap page-head-grid">
+        <div>
+          <h1>Run him yourself</h1>
+          <p class="lead">One command, no packages, no account. Here is that command, and everything you can ask him after it.</p>
+          <pre class="code">npm start</pre>
+        </div>
+        <canvas class="cloth" data-size="10" data-fixed data-cloth="[{&quot;plain&quot;: 1, &quot;ground&quot;: &quot;navy&quot;}, {&quot;motif&quot;: &quot;computer&quot;, &quot;color&quot;: &quot;mint&quot;, &quot;ground&quot;: &quot;navy&quot;}, {&quot;pattern&quot;: &quot;zigzag&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;ground&quot;: &quot;navy&quot;, &quot;rows&quot;: 4}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;navy&quot;}, {&quot;word&quot;: &quot;DOCS&quot;, &quot;color&quot;: &quot;cream&quot;, &quot;ground&quot;: &quot;navy&quot;}, {&quot;plain&quot;: 1, &quot;ground&quot;: &quot;navy&quot;}, {&quot;pattern&quot;: &quot;crosses&quot;, &quot;color&quot;: &quot;yellow&quot;, &quot;ground&quot;: &quot;navy&quot;, &quot;rows&quot;: 5}]" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <div class="wrap manual">
+      <details id="toc" class="toc" open>
+        <summary>On this page <span id="toc-now"></span></summary>
+        <nav aria-label="On this page">
+          <ol>
+            <li><a href="#start">On your computer</a></li>
+            <li><a href="#demo">Demo mode</a></li>
+            <li><a href="#terminal">The command line</a></li>
+            <li><a href="#settings">Settings</a></li>
+            <li><a href="#api">HTTP API</a></li>
+            <li><a href="#files">Files of a verdict</a></li>
+            <li><a href="#sprite">On a Sprite</a></li>
+            <li><a href="#strangers">Strangers' code</a></li>
+            <li><a href="#tests">Tests</a></li>
+            <li><a href="#unfinished">Known limits</a></li>
+            <li><a href="#licence">Licence</a></li>
+          </ol>
+        </nav>
+      </details>
+
+      <div class="chapters">
+        <section id="start" aria-labelledby="start-title">
+          <h2 id="start-title">Run it on your computer</h2>
+          <p>You need Node.js 22.18 or newer. Nothing has to be installed, because Node runs the TypeScript as it is.</p>
+          <pre class="code">git clone https://github.com/pextacy/momos.git
+cd momos
+npm start</pre>
+          <p>Then open <code>http://localhost:8080</code>. To stop him, press Ctrl+C.</p>
+          <p>If something else is using that port, take another one:</p>
+          <pre class="code">PORT=8081 npm start</pre>
+        </section>
+
+        <section id="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Demo mode</h2>
+          <p>Without a Sprites token or Docker there is no fresh machine, so he starts in demo mode. He can still do two things.</p>
+          <div class="pair">
+            <div>
+              <h3>Read a real repo</h3>
+              <p>Type any public repo. He reads the README, the list of files and a year of commits on GitHub, and types nothing. The 40 points for the commands stay open, so the repo gets a sum out of 60 and no score.</p>
+              <p>GitHub allows 60 anonymous requests an hour. That is enough for about ten repos.</p>
+            </div>
+            <div>
+              <h3>Replay a recorded trial</h3>
+              <p>These projects are made up. Their commands really ran, on a laptop and not on a Sprite.</p>
+              <ul class="replays">
+                <li><a href="/v/example-tea-timer">invented/tea-timer</a> Everything works.</li>
+                <li><a href="/v/example-cookie-swap">invented/cookie-swap</a> The first command breaks and is repaired.</li>
+                <li><a href="/v/example-weekend-project">invented/weekend-project</a> The second command breaks and stays broken.</li>
+              </ul>
+            </div>
+          </div>
+          <p>To stay away from GitHub and show only the recorded examples:</p>
+          <pre class="code">MOMOS_OFFLINE=1 npm start</pre>
+          <p>To record the examples again on your own computer, without a network:</p>
+          <pre class="code">node scripts/record.ts</pre>
+        </section>
+
+        <section id="terminal" aria-labelledby="terminal-title">
+          <h2 id="terminal-title">The command line</h2>
+          <p>He also works without a page. Run these in the folder of Momos. Paths start from there too.</p>
+
+          <div class="tabs" role="tablist" aria-label="Commands">
+            <button class="tab" type="button" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="true">read</button>
+            <button class="tab" type="button" role="tab" id="tab-judge" aria-controls="panel-judge" aria-selected="false">judge</button>
+          </div>
+          <div id="panel-read" class="panel" role="tabpanel" aria-labelledby="tab-read">
+            <p><strong>read</strong> says which commands he would type, and gives the marks that need no machine. Nothing is typed, and nothing leaves your computer. Name a folder or a README. Without a name he reads the folder you are in.</p>
+            <pre class="code">node src/terminal.ts read ../my-project</pre>
+            <p>For one of the invented projects it prints this:</p>
+            <pre class="code output">$ node src/terminal.ts read examples/repos/cookie-swap
+I take it for a project.
+
+I would type:
+   10  cd app &amp;&amp; npm ci
+   12  npm run dev
+   13  npm run invite -- --name &lt;your-name&gt;
+       Not this one. It has a blank to fill in, and I won't guess.
+
+The README: 15/20
+  + It says what this is in the first lines.
+  + The commands are in a code block, ready to copy.
+  - It doesn't say what must be installed first. Name what must be installed first, with versions.
+  + It shows what you get at the end.
+
+The repo: 10/20
+  - No licence. Add a LICENSE file. Without one nobody may use this.
+  + The versions are pinned.
+  + Nothing in git that shouldn't be there.
+  - No tests. Add one test, even a small one.
+
+Signs of life: 0/5
+  - No workflow checks anything. Let a workflow run the README's commands on every push.
+
+55 percent of the marks that need no machine. Nothing was typed.</pre>
+          </div>
+          <div id="panel-judge" class="panel" role="tabpanel" aria-labelledby="tab-judge">
+            <p><strong>judge</strong> asks a Momos that is running somewhere, waits for the verdict and prints it. Start him first, then open a second terminal:</p>
+            <pre class="code">node src/terminal.ts judge invented/cookie-swap</pre>
+            <p>To ask another server, and fail below 80 points:</p>
+            <pre class="code">node src/terminal.ts judge owner/name --server https://your-momos.example --min 80</pre>
+            <p>If the repo got no score, as with a real repo in demo mode, <code>--min</code> holds nothing against it.</p>
+          </div>
+
+          <h3>Options</h3>
+          <div class="table-box" tabindex="0" role="group" aria-label="Options of the command line">
+            <table class="table">
+              <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>--server URL</code></th><td>For <code>judge</code>: where Momos runs. Without it, <code>http://localhost:8080</code>.</td></tr>
+                <tr><th scope="row"><code>--min N</code></th><td>A number from 0 to 100. <code>judge</code> fails when the score is lower. <code>read</code> fails when fewer than that many percent of its marks are there.</td></tr>
+                <tr><th scope="row"><code>--json</code></th><td>Prints JSON instead of text.</td></tr>
+                <tr><th scope="row"><code>--help</code></th><td>Prints the list of options. <code>-h</code> does the same.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Exit codes</h3>
+          <dl class="codes">
+            <div><dt>0</dt><dd>Fine.</dd></div>
+            <div><dt>1</dt><dd>Below <code>--min</code>.</dd></div>
+            <div><dt>2</dt><dd>Something went wrong, and a sentence says what.</dd></div>
+          </dl>
+          <p><code>npm run momos -- read .</code> is the same as <code>node src/terminal.ts read .</code> in the folder of Momos. With <code>--json</code> use the second one, because npm prints lines of its own before the JSON.</p>
+        </section>
+
+        <section id="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Settings</h2>
+          <p>All of them are environment variables. There is no <code>.env</code> file, on purpose.</p>
+          <div class="table-box" tabindex="0" role="group" aria-labelledby="settings-title">
+            <table class="table settings">
+              <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>SPRITES_TOKEN</code></th><td>none</td><td>A token for the Sprites API. Without it and without Docker he is in demo mode.</td></tr>
+                <tr><th scope="row"><code>MOMOS_DOCKER</code></th><td>none</td><td>A Docker context for whole trials without Sprites, such as <code>colima-momos</code>. A token wins over it. <a href="https://github.com/pextacy/momos#try-him-with-docker">How to set it up</a></td></tr>
+                <tr><th scope="row"><code>ANTHROPIC_API_KEY</code></th><td>none</td><td>Optional. Pays for Claude's opinion, one request per trial, which never changes the marks. It needs <code>npm install</code> once. The README, file names and output of the judged repo then go to Anthropic. Not used in demo mode.</td></tr>
+                <tr><th scope="row"><code>MOMOS_DEMO</code></th><td>none</td><td><code>1</code> means demo mode, even with a token or Docker.</td></tr>
+                <tr><th scope="row"><code>MOMOS_OFFLINE</code></th><td>none</td><td><code>1</code> means that demo mode shows only the recorded examples and never asks GitHub.</td></tr>
+                <tr><th scope="row"><code>MOMOS_DAILY</code></th><td><code>8</code></td><td>Trials per day, counted in UTC, at most 1000. One visitor gets at most a third of them, rounded up. A restart forgets who had how many.</td></tr>
+                <tr><th scope="row"><code>MOMOS_DATA</code></th><td><code>data</code></td><td>The folder for the verdicts.</td></tr>
+                <tr><th scope="row"><code>PORT</code></th><td><code>8080</code></td><td>The port of the page.</td></tr>
+                <tr><th scope="row"><code>HOST</code></th><td><code>0.0.0.0</code></td><td>The address he listens on. Without a token the default is <code>127.0.0.1</code>, so only your own computer reaches him.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="api" aria-labelledby="api-title">
+          <h2 id="api-title">HTTP API</h2>
+          <p>The page uses nothing else. There is no key. What you send is JSON, with <code>Content-Type: application/json</code>. Answers are JSON too, except for the files of a verdict. Programs may call it from anywhere, but another website's page gets a 403.</p>
+          <p id="api-live" hidden>"Ask now" sends the request to the server of this page and shows what it really answers.</p>
+
+          <article class="endpoint">
+            <h3><span class="verb">POST</span> /api/judge</h3>
+            <p>Asks for a verdict on a public repo. The answer comes at once, with status 202 and the verdict's id. The trial goes on without you.</p>
+            <p>The same repo at the same commit is not tried twice within 24 hours: you get a copy of the last verdict. Six requests a minute for each visitor.</p>
+            <pre class="code">curl -X POST http://localhost:8080/api/judge \
+  -H "Content-Type: application/json" \
+  -d '{"repo": "invented/cookie-swap"}'</pre>
+            <pre class="code output">{"id": "k3v9x2m7q4tz8b"}</pre>
+          </article>
+
+          <article class="endpoint" data-ask="/api/verdicts/example-cookie-swap">
+            <h3><span class="verb">GET</span> /api/verdicts/&lt;id&gt;</h3>
+            <p>The verdict as it is now, from the first second to the last. Ask again until <code>phase</code> is <code>done</code> or <code>failed</code>. The page asks about once a second.</p>
+            <p>On the way, <code>phase</code> is one of <code>queued</code>, <code>reading</code>, <code>unpacking</code>, <code>typing</code>, <code>repairing</code> and <code>judging</code>. A finished verdict lists its <code>files</code>. People can look at the same verdict under <code>/v/&lt;id&gt;</code>.</p>
+            <pre class="code">curl http://localhost:8080/api/verdicts/example-cookie-swap</pre>
+            <p class="caption">Shortened:</p>
+            <pre class="code output">{
+  "id": "example-cookie-swap",
+  "phase": "done",
+  "repo": "invented/cookie-swap",
+  "words": {
+    "chest": ["60/100", "OH NO"],
+    "headline": "It died on the doorstep."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "command": "cd app &amp;&amp; npm ci",
+      "line": 10,
+      "state": "repaired",
+      "repair": { "commands": ["npm install --no-audit --no-fund"] }
+    }
+  ],
+  "marks": { "score": 60 },
+  "files": ["badge.svg", "card.svg", "report.md"]
+}</pre>
+          </article>
+
+          <article class="endpoint">
+            <h3><span class="verb">GET</span> /api/verdicts/&lt;id&gt;/&lt;file&gt;</h3>
+            <p>A finished verdict in another shape. The names are in <a href="#files">Files of a verdict</a>. A file that this verdict doesn't have is a 404.</p>
+            <pre class="code">curl http://localhost:8080/api/verdicts/example-cookie-swap/verdict.txt</pre>
+          </article>
+
+          <article class="endpoint">
+            <h3><span class="verb">POST</span> /api/read</h3>
+            <p>Reads the text of a README. Nothing is typed and nothing is kept. At most 200,000 characters, and 20 requests a minute for each visitor. <a href="/read">The page for it</a></p>
+            <pre class="code">curl -X POST http://localhost:8080/api/read \
+  -H "Content-Type: application/json" \
+  -d '{"readme": "# Lamp\n\n```sh\nnpm install\ncode .\n```"}'</pre>
+            <p class="caption">Shortened. <code>skip</code> is the reason why he wouldn't type it, and <code>more</code> counts the commands after the tenth:</p>
+            <pre class="code output">{
+  "commands": [
+    { "text": "npm install", "line": 4, "skip": null },
+    {
+      "text": "code .",
+      "line": 5,
+      "skip": "It opens a window. There is nobody in front of this machine."
+    }
+  ],
+  "more": 0,
+  "project": { "kind": "other", "label": "a project", "about": null, "stack": [] },
+  "groups": [{ "id": "readme", "title": "The README", "got": 5, "max": 20 }]
+}</pre>
+          </article>
+
+          <article class="endpoint" data-ask="/api/state">
+            <h3><span class="verb">GET</span> /api/state</h3>
+            <p>The mode, how many trials are left today, how many repos wait, and the recorded examples. Verdicts on other people's repos are never listed.</p>
+            <pre class="code">curl http://localhost:8080/api/state</pre>
+            <p class="caption">In demo mode, with the examples left out:</p>
+            <pre class="code output">{
+  "mode": "demo",
+  "daily": { "limit": 8, "left": 0 },
+  "waiting": 0,
+  "looks": true,
+  "examples": []
+}</pre>
+          </article>
+
+          <article class="endpoint" data-ask="/api/health">
+            <h3><span class="verb">GET</span> /api/health</h3>
+            <p>Is he there, in which mode, and how does he read GitHub: <code>connector</code>, <code>anonymous</code> or <code>unknown</code>.</p>
+            <pre class="code">curl http://localhost:8080/api/health</pre>
+            <pre class="code output">{"ok": true, "mode": "demo", "github": "anonymous"}</pre>
+          </article>
+
+          <h3>When it goes wrong</h3>
+          <p>Every error has the same form, with a sentence you can show to people:</p>
+          <pre class="code output">{"error": {"code": "not-found", "message": "I don't know that verdict."}}</pre>
+          <div class="table-box" tabindex="0" role="group" aria-label="Error codes">
+            <table class="table errors">
+              <thead><tr><th scope="col">Code</th><th scope="col">Status</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>bad-repo</code></th><td>400</td><td>That is not the name of a GitHub repo.</td></tr>
+                <tr><th scope="row"><code>bad-request</code></th><td>400, 403, 405, 413, 415</td><td>Not the right JSON, sent from another website, the wrong method, too long, or not sent as JSON.</td></tr>
+                <tr><th scope="row"><code>not-found</code></th><td>404</td><td>No such verdict, file or address.</td></tr>
+                <tr><th scope="row"><code>slow-down</code></th><td>429</td><td>Too many requests in a minute. The header <code>Retry-After</code> says how many seconds to wait.</td></tr>
+                <tr><th scope="row"><code>daily-limit</code></th><td>429</td><td>The trials for today, or your share of them, are used up.</td></tr>
+                <tr><th scope="row"><code>queue-full</code></th><td>429</td><td>Five repos are waiting already.</td></tr>
+                <tr><th scope="row"><code>demo</code></th><td>503</td><td>Demo mode with <code>MOMOS_OFFLINE=1</code>, and the repo is not a recorded example.</td></tr>
+                <tr><th scope="row"><code>internal</code></th><td>500</td><td>Something broke on his side.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="files" aria-labelledby="files-title">
+          <h2 id="files-title">Files of a verdict</h2>
+          <p>A finished verdict comes in nine shapes, at <code>/api/verdicts/&lt;id&gt;/&lt;file&gt;</code>. Only commands that worked get into the script, the quick start and the workflow. They last as long as the verdict does, and he keeps the last 300.</p>
+          <div class="table-box" tabindex="0" role="group" aria-labelledby="files-title">
+            <table class="table shapes">
+              <thead><tr><th scope="col">File</th><th scope="col">What it is for</th><th scope="col">Missing when</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>setup.sh</code></th><td>Everything that worked, repairs included, in one go.</td><td>No command worked</td></tr>
+                <tr><th scope="row"><code>quickstart.md</code></th><td>A section to paste into the README. Every command in it has worked.</td><td>A command stayed broken, or none worked</td></tr>
+                <tr><th scope="row"><code>workflow.yml</code></th><td>A GitHub workflow that types the README on every push.</td><td>A command stayed broken, or none worked</td></tr>
+                <tr><th scope="row"><code>report.md</code></th><td>The whole verdict in Markdown.</td><td>Never</td></tr>
+                <tr><th scope="row"><code>issue.md</code></th><td>What to tell the repo. He never sends it himself.</td><td>Nothing broke</td></tr>
+                <tr><th scope="row"><code>junit.xml</code></th><td>For machines that read test results.</td><td>Never</td></tr>
+                <tr><th scope="row"><code>verdict.txt</code></th><td>Plain text, for a terminal.</td><td>Never</td></tr>
+                <tr><th scope="row"><code>card.svg</code></th><td>A small picture with the chest, the headline and a row for each command.</td><td>Never</td></tr>
+                <tr><th scope="row"><code>badge.svg</code></th><td>A badge for the README.</td><td>Never</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="shelf" class="shelf-box" hidden>
+            <h3>Look into them</h3>
+            <p>These come from this server now. The projects are invented, and their commands ran on a laptop.</p>
+            <div id="shelf-who" class="tabs" role="group" aria-label="Recorded example"></div>
+            <div class="shelf-row">
+              <ul id="shelf-list"></ul>
+              <div id="shelf-view" class="shelf-view"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sprite" aria-labelledby="sprite-title">
+          <h2 id="sprite-title">Put him on a Sprite</h2>
+          <div class="callout">
+            <p><strong>Nobody has followed these steps yet.</strong> They were written from the Fly.io documentation of December 2026. This is the short version. Do it with <a href="https://github.com/pextacy/momos#put-him-on-a-sprite">the full steps in the README</a> beside you, because each one has a detail that matters.</p>
+          </div>
+          <p>There are two kinds of Sprite. The <strong>judge</strong> runs the page and may use the GitHub connector. The <strong>benches</strong> are made for one trial each, run strangers' code, and must never have the connector. So the connector is tied to a label that only the judge has.</p>
+          <p>You need a Fly.io organization on Sprites 2, flyctl 0.5.34 or newer, and this code in a public GitHub repo. A trial costs money, so check <a href="https://fly.io/pricing">the prices</a> first.</p>
+          <ol class="way">
+            <li>
+              <h3>Log in and create the judge</h3>
+              <pre class="code">export ORG=your-org
+fly auth login
+fly sprites create -o "$ORG" momos --label momos-judge --skip-console</pre>
+            </li>
+            <li>
+              <h3>Make a token that can do little</h3>
+              <p>The token from the dashboard can do everything, so it stays with you. Use it to make a smaller one that lasts two weeks and only reaches Sprites called <code>momos-bench-...</code>. The request for that is in the README.</p>
+            </li>
+            <li>
+              <h3>Get the code onto the judge</h3>
+              <p>Open a shell there:</p>
+              <pre class="code">fly sprites console -o "$ORG" -s momos</pre>
+              <p>In that shell, with the address of your repo:</p>
+              <pre class="code">git clone https://github.com/your-name/momos.git ~/momos
+cd ~/momos
+node --version
+NODE=$(command -v node)</pre>
+              <p>If that is older than 22.18, the README shows how to put a newer one beside it.</p>
+            </li>
+            <li>
+              <h3>Start him as a service</h3>
+              <p>Still in that shell. Paste the small token when it asks:</p>
+              <pre class="code">printf 'Small token: '; read -rs SPRITES_TOKEN; echo
+sprite-env service register http --port 8080 --protocol http \
+  --cwd "$HOME/momos" --env "PATH=$PATH" --env "SPRITES_TOKEN=$SPRITES_TOKEN" \
+  -- "$NODE" src/server.ts
+unset SPRITES_TOKEN
+sprite-env service logs http</pre>
+              <p>The log should say <code>(live mode)</code>.</p>
+            </li>
+            <li>
+              <h3>Connect GitHub</h3>
+              <p>In the dashboard, add a GitHub connection with as few permissions as it lets you. Switch off "Allow all sprites" and "Name Prefix". Set "Sprite Labels" to <code>momos-judge</code>. "Authorized Sprites" must then list <code>momos</code> and nothing else.</p>
+            </li>
+            <li>
+              <h3>Check that a bench can't use it</h3>
+              <p>On your own computer:</p>
+              <pre class="code">fly sprites connectors find github -o "$ORG" -s momos --json
+fly sprites create -o "$ORG" momos-bench-check --skip-console
+fly sprites connectors find github -o "$ORG" -s momos-bench-check --json
+fly sprites destroy -o "$ORG" momos-bench-check --yes</pre>
+              <p>Look at <code>match</code>. For <code>momos</code> it must be <code>connected</code>, for <code>momos-bench-check</code> it must be <code>restricted</code>. If the second is connected too, stop and repair the policy.</p>
+            </li>
+            <li>
+              <h3>Open the page to everybody</h3>
+              <pre class="code">fly sprites config update -o "$ORG" momos --url-auth public
+fly sprites url -o "$ORG" momos</pre>
+              <p>Open the address with <code>/api/health</code> at its end. It should say <code>"mode":"live"</code> and <code>"github":"connector"</code>.</p>
+            </li>
+          </ol>
+          <p>To turn him off. This deletes the judge and all verdicts:</p>
+          <pre class="code">fly sprites destroy -o "$ORG" momos</pre>
+        </section>
+
+        <section id="strangers" aria-labelledby="strangers-title">
+          <h2 id="strangers-title">How strangers' code is kept away</h2>
+          <p>A README can say anything, and he types it. So he types it only where it can't do much harm.</p>
+          <ul class="facts">
+            <li><strong>It only runs on a bench.</strong> That is a new Sprite for each trial, deleted afterwards. If he is stopped in between, he deletes the leftovers at the next start.</li>
+            <li><strong>A bench knows no secrets.</strong> It gets no token and no connector. He checks that before every trial, and types nothing until the bench has clearly answered that it has none.</li>
+            <li><strong>There are limits.</strong> One trial at a time, 5 waiting, 4 minutes for a command, 12 minutes for a trial.</li>
+            <li><strong>He only reads from GitHub.</strong> Private repos he treats as if they didn't exist.</li>
+          </ul>
+          <div class="callout">
+            <p><strong>What is left open:</strong> a bench can reach the whole internet, because READMEs download things. Whoever submits a repo can use it for about 12 minutes, on your bill, and longer if deleting it fails. Sprites can limit this with a network policy, but he doesn't set one.</p>
+          </div>
+        </section>
+
+        <section id="tests" aria-labelledby="tests-title">
+          <h2 id="tests-title">Tests</h2>
+          <p>They use fake machines and small projects of our own. They need no packages, no network and no account.</p>
+          <pre class="code">npm test</pre>
+          <p>The type check is the only thing that needs packages:</p>
+          <pre class="code">npm ci
+npm run check</pre>
+        </section>
+
+        <section id="unfinished" aria-labelledby="unfinished-title">
+          <h2 id="unfinished-title">Known limits</h2>
+          <div class="callout">
+            <p><strong>He has never run on real Sprites.</strong> Everything about them comes from the documentation and was tested against fakes. Whole trials of real repos have only run in Docker containers. The same goes for the GitHub connector, and for Claude's opinion, which has never seen a real key.</p>
+          </div>
+          <ul class="facts">
+            <li><strong>The first thing to check</strong> is whether a command he starts in the background goes on after the call that started it has ended.</li>
+            <li><strong>Also unchecked:</strong> whether the small token may create a bench with limits on its size, and whether a bench without a connector answers with the empty list he waits for. If not, every trial ends as his bad luck.</li>
+            <li><strong>Visitors may look alike.</strong> He tells them apart by the header <code>Fly-Client-IP</code>, which is documented for Fly.io apps and not for Sprites. Without it all visitors share 6 requests a minute, and one can use up the day.</li>
+            <li><strong>Repairs are mostly untried.</strong> His diagnoses were tested with error messages from the tools' documentation and sources. He tries each repair before he recommends it, so a wrong one costs time.</li>
+            <li><strong>He guesses what a project is</strong> from its files and first lines. If he can't tell, he asks only general questions.</li>
+            <li><strong>He reads Markdown.</strong> Steps that are only described in words, or are on another page, he doesn't find.</li>
+          </ul>
+          <p><a href="https://github.com/pextacy/momos#what-is-unfinished">The whole list in the README</a></p>
+        </section>
+
+        <section id="licence" aria-labelledby="licence-title">
+          <h2 id="licence-title">Licence</h2>
+          <p><a href="https://github.com/pextacy/momos/blob/main/LICENSE">MIT</a>. The fonts are Shrikhand and Chivo, under the <a href="https://github.com/pextacy/momos/blob/main/web/fonts/OFL.txt">SIL Open Font License</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">Momos</p>
+        <p>The Greek god of mockery, now reading READMEs. He mocks the repo, never the person.</p>
+      </div>
+      <nav aria-label="Try him"><h2>Try him</h2>
+        <a href="/">Judge a repo</a>
+        <a href="/read">Check a README</a>
+        <a href="/sweaters">Look at sweaters</a>
+      </nav>
+      <nav aria-label="Understand him"><h2>Understand him</h2>
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

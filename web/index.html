@@ -5,38 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Momos</title>
   <meta name="description" content="Does your README work on a computer that isn't yours? Momos types it into a fresh machine, repairs what fails, and knits the sweater the repo deserves.">
-  <meta name="theme-color" content="#ff9dc4">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%2312969b'/%3E%3Ccircle cx='5' cy='6.5' r='3.2' fill='%23fff'/%3E%3Ccircle cx='11.2' cy='6' r='2.5' fill='%23fff'/%3E%3Ccircle cx='5.8' cy='7.3' r='1.5'/%3E%3Ccircle cx='11' cy='6.9' r='1.2'/%3E%3Ccircle cx='8.2' cy='9.6' r='1.6' fill='%23e32c4b'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="preload" href="/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/home.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/" data-local>Momos</a>
-    <p class="tagline">Does your README work on a computer that isn’t yours?</p>
-    <div class="switches">
-      <button id="snow-switch" class="switch" type="button" aria-pressed="false">Snow</button>
-      <button id="noise-switch" class="switch" type="button" aria-pressed="false">Noise</button>
-      <button id="keys-switch" class="switch" type="button" aria-haspopup="dialog">Keys</button>
+    <div class="wrap top-row">
+      <a class="brand" href="/" data-local>Momos</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/sweaters">Sweaters</a>
+        <a href="/read">Check a README</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="button primary small go" href="/" data-local>Judge a repo</a>
     </div>
   </header>
 
-  <main>
-    <div class="layout">
-      <div class="stage" id="stage">
-        <canvas id="sweater" class="sweater" role="img" aria-label="Momos in an ugly knitted sweater. On the chest: SHOW ME."></canvas>
-        <canvas id="face" class="face" aria-hidden="true"></canvas>
-      </div>
-
-      <div class="column">
-        <section class="bubble" aria-labelledby="headline">
+  <main id="main" data-page="home">
+    <div class="hero">
+      <section class="wrap intro" aria-labelledby="headline">
+        <div class="asked">
           <p id="where" class="where" hidden></p>
-          <h1 id="headline" class="headline" tabindex="-1">Show me your repo.</h1>
+          <h1 id="headline" class="headline" tabindex="-1">Does your README work on a computer that isn’t yours?</h1>
+        </div>
+        <div class="said">
           <div aria-live="polite">
-            <p id="summary" class="summary">I type your README into a computer that has never seen your project. If a command fails, I try to repair it. Then I work out what your project wants to be, judge it by that, and knit you the sweater it deserves.</p>
+            <p id="summary" class="summary">Momos types it into a fresh machine, repairs what fails and scores the repo out of 100. Then he knits the sweater it deserves.</p>
             <p id="spoken" class="offscreen" hidden></p>
             <p id="notice" class="notice" hidden></p>
           </div>
@@ -46,10 +47,10 @@
             <span id="clock-text"></span>
           </div>
           <p id="note" class="note" hidden></p>
-          <noscript><p class="note">This page needs JavaScript to knit.</p></noscript>
+          <noscript><p class="note">To judge a repo, this page needs JavaScript.</p></noscript>
 
           <form id="form" class="form" novalidate>
-            <label for="repo">A public GitHub repo</label>
+            <label for="repo">Public GitHub repo</label>
             <div class="field">
               <input id="repo" name="repo" type="text" inputmode="url" placeholder="github.com/owner/name" maxlength="300" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="problem read-as" list="repo-list">
               <datalist id="repo-list"></datalist>
@@ -61,100 +62,298 @@
           </form>
 
           <div id="actions" class="actions" hidden></div>
-        </section>
+        </div>
+        <div id="tally" class="tally" hidden>
+          <p class="tally-score"><strong id="tally-got"></strong> <span id="tally-max"></span></p>
+          <canvas id="tally-stitches" class="stitches" aria-hidden="true"></canvas>
+          <p id="tally-key" class="tally-key"></p>
+        </div>
+      </section>
 
-        <section id="reader" class="panel" aria-labelledby="reader-title" hidden>
-          <h2 id="reader-title">Not on GitHub yet?</h2>
-          <form id="reader-form" novalidate>
-            <label for="reader-text">Paste your README. I only read it: which commands I would type, and which marks it would lose. It is not kept.</label>
-            <textarea id="reader-text" rows="5" maxlength="200000" spellcheck="false" autocomplete="off" aria-describedby="reader-problem"></textarea>
-            <p id="reader-problem" class="problem" role="alert"></p>
-            <button id="reader-submit" class="button" type="submit">Just read it</button>
-          </form>
-          <div id="reader-answer" class="answer" tabindex="-1" hidden></div>
-        </section>
+      <div class="stand">
+        <canvas id="cloth" class="stand-cloth" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div id="showcase" class="showcase">
+            <section id="screen" class="screen" aria-labelledby="screen-title" hidden>
+              <header class="screen-bar">
+                <h2 id="screen-title" class="screen-title"></h2>
+                <button id="replay" class="switch" type="button" hidden>Watch it happen</button>
+              </header>
+              <div id="terminal" class="terminal" role="region" aria-labelledby="screen-title" tabindex="0"></div>
+            </section>
+            <div class="stage" id="stage">
+              <canvas id="sweater" class="sweater" role="img" aria-label="Momos in an ugly knitted sweater. On the chest: SHOW ME."></canvas>
+              <canvas id="face" class="face" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <section id="plan" class="panel" aria-labelledby="plan-title" hidden>
-          <h2 id="plan-title">The shortest way up</h2>
-          <p id="plan-total" class="kind" aria-live="polite"></p>
-          <ul id="plan-list" class="plan"></ul>
-        </section>
+    <nav id="contents" class="contents" aria-label="In this verdict" hidden>
+      <div class="wrap contents-row">
+        <a href="#marks">Points</a>
+        <a href="#steps">Commands</a>
+        <a href="#fix">Before and after</a>
+        <a href="#plan">Score higher</a>
+        <a href="#project">Project</a>
+        <a href="#year">Commits</a>
+        <a href="#takeaway">Share and download</a>
+        <a href="#print">Details</a>
+      </div>
+    </nav>
 
-        <section id="project" class="panel" aria-labelledby="project-title" hidden>
-          <h2 id="project-title">What I take it for</h2>
-          <div id="project-body"></div>
-        </section>
+    <section id="marks" class="block part" aria-labelledby="marks-title" hidden>
+      <div class="wrap">
+        <h2 id="marks-title" class="block-title marks-title"><span>Where the points went</span> <span id="total" class="total"></span></h2>
+        <div id="marks-list" class="groups"></div>
+      </div>
+    </section>
 
-        <section id="steps" class="panel" aria-labelledby="steps-title" hidden>
-          <h2 id="steps-title">What I typed</h2>
+    <section id="steps" class="block part mist" aria-labelledby="steps-title" hidden>
+      <div class="wrap">
+        <div class="steps-head">
+          <h2 id="steps-title" class="block-title">Commands</h2>
           <div id="steps-tools" class="steps-tools" hidden>
             <button id="only-bad" class="switch" type="button" aria-pressed="false">Only what went wrong</button>
             <button id="all-outputs" class="switch" type="button" aria-pressed="false">Open every output</button>
           </div>
-          <ol id="steps-list" class="steps"></ol>
-          <p id="more" class="more" hidden></p>
-        </section>
-
-        <section id="takeaway" class="panel" aria-labelledby="takeaway-title" hidden>
-          <h2 id="takeaway-title">Take it with you</h2>
-          <div id="takeaway-buttons" class="actions"></div>
-          <ul id="takeaway-files" class="files"></ul>
-        </section>
-
-        <section id="print" class="panel" aria-labelledby="print-title" hidden>
-          <h2 id="print-title">Small print</h2>
-          <dl id="print-list" class="small-print"></dl>
-        </section>
+        </div>
+        <ol id="steps-list" class="steps"></ol>
+        <p id="more" class="more" hidden></p>
       </div>
-    </div>
+    </section>
 
-    <section id="marks" class="band" aria-labelledby="marks-title" hidden>
-      <div class="inner">
-        <h2 id="marks-title"><span>The marks</span> <span id="total"></span></h2>
-        <div id="marks-list" class="labels"></div>
+    <section id="fix" class="block part dyed" aria-labelledby="fix-title" hidden>
+      <div class="wrap">
+        <h2 id="fix-title" class="block-title">The README, before and after</h2>
+        <div class="compare">
+          <figure>
+            <figcaption>What it says now</figcaption>
+            <ol id="fix-before" class="sheet"></ol>
+          </figure>
+          <figure>
+            <figcaption><span>What worked</span> <span id="fix-copy"></span></figcaption>
+            <pre id="fix-after" class="sheet" tabindex="0" role="region" aria-label="What worked"></pre>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" class="block part" aria-labelledby="plan-title" hidden>
+      <div class="wrap plan-grid">
+        <div>
+          <h2 id="plan-title" class="block-title">How to score higher</h2>
+          <canvas id="plan-stitches" class="stitches" aria-hidden="true"></canvas>
+          <p id="plan-total" class="plan-total" aria-live="polite"></p>
+        </div>
+        <ul id="plan-list" class="plan"></ul>
+      </div>
+    </section>
+
+    <section id="project" class="block part shelf" aria-labelledby="project-title" hidden>
+      <div class="wrap aside">
+        <h2 id="project-title" class="block-title">Project</h2>
+        <div id="project-body"></div>
+      </div>
+    </section>
+
+    <section id="year" class="block part shelf" aria-labelledby="year-title" hidden>
+      <div class="wrap aside">
+        <h2 id="year-title" class="block-title">A year of commits</h2>
+        <div>
+          <div class="calendar"><svg id="calendar" role="img" aria-labelledby="year-text"></svg></div>
+          <p id="year-text" class="note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="takeaway" class="block part" aria-labelledby="takeaway-title" hidden>
+      <div class="wrap">
+        <h2 id="takeaway-title" class="block-title">Share and download</h2>
+        <div id="takeaway-buttons" class="actions"></div>
+        <ul id="takeaway-files" class="files"></ul>
+      </div>
+    </section>
+
+    <section id="print" class="block part" aria-labelledby="print-title" hidden>
+      <div class="wrap aside">
+        <h2 id="print-title" class="block-title">Details</h2>
+        <dl id="print-list" class="small-print"></dl>
       </div>
     </section>
 
     <div id="home">
-      <section id="history" class="laundry" aria-labelledby="history-title" hidden>
-        <h2 id="history-title">Your repos</h2>
-        <p class="lead">Only this browser remembers them.</p>
-        <ul id="history-list" class="history"></ul>
-        <button id="forget" class="button" type="button">Forget them</button>
-      </section>
-
-      <section id="examples" class="laundry" aria-labelledby="examples-title" hidden>
-        <h2 id="examples-title">Recorded examples</h2>
-        <ul id="examples-list" class="line-up"></ul>
-      </section>
-
-      <section class="band" aria-labelledby="kinds-title">
-        <div class="inner">
-          <h2 id="kinds-title">Every project gets its own questions</h2>
-          <p class="lead">Eighty points are the same for everybody: do the commands work, does the README explain itself, is the repo in order. The last twenty depend on what the project is, and on what its README promises.</p>
-          <dl class="questions">
-            <div><dt>A smart contract</dt><dd>Where does it live? Is that play money or real money? Is a key lying around?</dd></div>
-            <div><dt>A game</dt><dd>How do I play it? Can I see it before I install it?</dd></div>
-            <div><dt>A library</dt><dd>Where is the one line of code that uses it?</dd></div>
-            <div><dt>A command line tool</dt><dd>What are the options? What does it print?</dd></div>
-            <div><dt>A trained model</dt><dd>Trained on what? And how good is it, honestly?</dd></div>
-            <div><dt>A README with numbers</dt><dd>I run the command and compare. You would be surprised.</dd></div>
-          </dl>
+      <section id="history" class="block yours" aria-labelledby="history-title" hidden>
+        <div class="wrap aside">
+          <h2 id="history-title" class="block-title">Your repos</h2>
+          <div>
+            <ul id="history-list" class="history"></ul>
+            <p class="note">Only this browser remembers them.</p>
+            <button id="forget" class="button small" type="button">Forget them</button>
+          </div>
         </div>
       </section>
 
-      <section class="footer" aria-labelledby="who-title"><div class="panel">
-        <h2 id="who-title">Who is Momos?</h2>
-        <p>The Greek god of mockery. He sat on the jury when three gods held a contest, found fault with every one of them, and was thrown off Olympus for it. He was right, though.</p>
-        <p>He doesn’t judge whether your idea is good, and he doesn’t care what it has won. He judges how far a stranger gets with it.</p>
-      </div></section>
+      <section class="block night" aria-labelledby="journey-title">
+        <div class="wrap">
+          <h2 id="journey-title" class="block-title">One command, from the README to the wool</h2>
+          <p class="lead">This is the first command of cookie-swap, an invented project. It was recorded on a laptop. A Momos with fresh machines makes a new one for each repo and deletes it afterwards.</p>
+          <ol class="journey">
+            <li>
+              <h3>He finds it</h3>
+              <pre class="leaf" tabindex="0" role="region" aria-label="Part of the README">## Getting started
+
+<mark>cd app
+npm ci</mark>
+npm run dev</pre>
+              <p>Ten commands at most, in the order of the README.</p>
+            </li>
+            <li>
+              <h3>He types it</h3>
+              <pre class="leaf typed" tabindex="0" role="region" aria-label="What he typed and what came back">$ cd app &amp;&amp; npm ci
+<span class="went-wrong">npm error code EUSAGE
+npm error Missing:
+cookie-recipes@0.1.0
+from lock file</span></pre>
+              <p>A part of the real output.</p>
+            </li>
+            <li>
+              <h3>He repairs it</h3>
+              <pre class="leaf typed" tabindex="0" role="region" aria-label="The repair">$ npm install
+  --no-audit --no-fund
+$ cd app &amp;&amp; npm ci
+<span class="went-right">Repaired. Now it works.</span></pre>
+              <p>He recommends a repair only after it has worked.</p>
+            </li>
+            <li>
+              <h3>He knits it</h3>
+              <div id="patch" class="leaf patch" role="img" aria-label="A band of the sweater, with a red checked patch sewn on it"><img src="/knitted/example-cookie-swap.webp" alt=""></div>
+              <p>A repaired command is a patch. One that stays broken is a hole.</p>
+            </li>
+          </ol>
+          <p class="onward"><a href="/how">What happens to your repo, step by step</a></p>
+        </div>
+      </section>
+
+      <section id="examples" class="block shelf gallery" aria-labelledby="examples-title">
+        <div class="wrap">
+          <h2 id="examples-title" class="block-title">Three repos, three sweaters</h2>
+          <p class="lead">The projects are invented. Their commands really ran, on a laptop. Open one to see the whole verdict.</p>
+        </div>
+        <div class="line-box">
+          <svg class="washing-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q600 92 1200 4"/></svg>
+          <ul id="examples-list" class="wrap hung">
+            <li data-example="example-cookie-swap"><a href="/v/example-cookie-swap" data-local><span class="hanger"><img src="/knitted/example-cookie-swap.webp" alt="" width="1600" height="1057"></span>
+              <span class="score">60/100 OH NO</span><span class="name">invented/cookie-swap</span></a>
+              <p>package.json and package-lock.json don’t agree, so the very first command fails. After one repair it answers on port 4180.</p></li>
+            <li data-example="example-weekend-project"><a href="/v/example-weekend-project" data-local><span class="hanger"><img src="/knitted/example-weekend-project.webp" alt="" width="920" height="608"></span>
+              <span class="score">28/100 SHAME</span><span class="name">invented/weekend-project</span></a>
+              <p>The README says <code>npm run biuld</code>. No script has that name, so he never got to the last command.</p></li>
+            <li data-example="example-tea-timer"><a href="/v/example-tea-timer" data-local><span class="hanger"><img src="/knitted/example-tea-timer.webp" alt="" width="920" height="608"></span>
+              <span class="score">90/100 FINE</span><span class="name">invented/tea-timer</span></a>
+              <p>All three commands work. It lost ten points because no picture shows it and no workflow checks it.</p></li>
+          </ul>
+        </div>
+        <div class="wrap"><p class="onward"><a href="/sweaters">How to read a sweater</a></p></div>
+      </section>
+
+      <section class="block points-block" aria-labelledby="points-title">
+        <div class="wrap">
+          <h2 id="points-title" class="block-title">A hundred points, a hundred stitches</h2>
+          <p class="lead">Every stitch is a point. Choose an example to see which ones it dropped.</p>
+          <div id="points-tabs" class="tabs" role="tablist" aria-label="Whose points">
+            <button class="tab" type="button" role="tab" id="points-all" aria-controls="points-panel" aria-selected="true">All 100</button>
+            <button class="tab" type="button" role="tab" id="points-cookie" aria-controls="points-panel" aria-selected="false" data-example="example-cookie-swap">cookie-swap</button>
+            <button class="tab" type="button" role="tab" id="points-weekend" aria-controls="points-panel" aria-selected="false" data-example="example-weekend-project">weekend-project</button>
+            <button class="tab" type="button" role="tab" id="points-tea" aria-controls="points-panel" aria-selected="false" data-example="example-tea-timer">tea-timer</button>
+          </div>
+          <div id="points-panel" role="tabpanel" aria-labelledby="points-tabs">
+            <canvas id="points-stitches" class="stitches" aria-hidden="true"></canvas>
+            <dl id="points-groups" class="quarters">
+              <div data-group="works"><dt><span class="got">40</span> The commands work</dt><dd>Ten at most, typed in order. A repaired one still counts for a little.</dd></div>
+              <div data-group="readme"><dt><span class="got">20</span> The README explains itself</dt><dd>A stranger can follow it.</dd></div>
+              <div data-group="repo"><dt><span class="got">20</span> The repo is in order</dt><dd>Licence, lockfile, tests.</dd></div>
+              <div data-group="life"><dt><span class="got">20</span> It fits the project</dt><dd>A game explains its controls.</dd></div>
+            </dl>
+          </div>
+          <p class="onward"><a href="/scoring">Every mark, and what it takes to get it</a></p>
+        </div>
+      </section>
+
+      <section class="block dyed" aria-labelledby="draft-title">
+        <div class="wrap grid split">
+          <div>
+            <h2 id="draft-title" class="block-title">Not on GitHub yet?</h2>
+            <p class="lead">Paste the README. Momos shows which commands he would type, which he would leave alone, and which marks it would lose. Nothing is run and nothing is kept.</p>
+            <p class="onward"><a class="button" href="/read">Check a README</a></p>
+          </div>
+          <figure class="reading-sample">
+            <figcaption>What he reads in the README of cookie-swap</figcaption>
+            <ul>
+              <li><code>cd app &amp;&amp; npm ci</code><span>line 10, he would type it</span></li>
+              <li><code>npm run dev</code><span>line 12, he would type it</span></li>
+              <li class="left-alone"><code>npm run invite -- --name &lt;your-name&gt;</code><span>line 13, not this one: it has a blank to fill in, and he won’t guess</span></li>
+              <li class="missing">It doesn’t say what must be installed first.<span>5 points gone</span></li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block mist" aria-labelledby="take-title">
+        <div class="wrap">
+          <h2 id="take-title" class="block-title">You leave with more than a score</h2>
+          <p class="lead">Only commands that worked get into the script, the quick start and the workflow. These belong to cookie-swap, the invented example. Your repo gets its own once its commands have been typed.</p>
+          <div class="take">
+            <div id="take-tabs" class="take-tabs" role="tablist" aria-label="What you can take with you" aria-orientation="vertical">
+              <button class="tab" type="button" role="tab" id="take-setup-tab" aria-controls="take-setup" aria-selected="true">Setup script</button>
+              <button class="tab" type="button" role="tab" id="take-quick-tab" aria-controls="take-quick" aria-selected="false">Quick start</button>
+              <button class="tab" type="button" role="tab" id="take-flow-tab" aria-controls="take-flow" aria-selected="false">GitHub workflow</button>
+              <button class="tab" type="button" role="tab" id="take-badge-tab" aria-controls="take-badge" aria-selected="false">Badge</button>
+              <button class="tab" type="button" role="tab" id="take-card-tab" aria-controls="take-card" aria-selected="false">Card</button>
+            </div>
+            <div class="take-panels">
+              <div id="take-setup" role="tabpanel" aria-labelledby="take-setup-tab" data-file="setup.sh"><p>Gets the project running on a new computer, with the repairs in it.</p></div>
+              <div id="take-quick" role="tabpanel" aria-labelledby="take-quick-tab" data-file="quickstart.md"><p>A section to paste into the README, in place of the one that failed.</p></div>
+              <div id="take-flow" role="tabpanel" aria-labelledby="take-flow-tab" data-file="workflow.yml"><p>Types the README on every push, so you hear it when it breaks.</p></div>
+              <div id="take-badge" role="tabpanel" aria-labelledby="take-badge-tab" data-picture="badge.svg"><p>For the top of the README. It leads to the verdict.</p></div>
+              <div id="take-card" role="tabpanel" aria-labelledby="take-card-tab" data-picture="card.svg"><p>A small picture that fits anywhere.</p></div>
+            </div>
+          </div>
+          <p class="onward">A quick start and a workflow are only written when no command stayed broken. <a href="/docs">The docs list every file</a></p>
+        </div>
+      </section>
     </div>
   </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-brand">Momos</p>
+        <p>The Greek god of mockery, now reading READMEs. He mocks the repo, never the person.</p>
+      </div>
+      <nav aria-label="Try him"><h2>Try him</h2>
+        <a href="/">Judge a repo</a>
+        <a href="/read">Check a README</a>
+        <a href="/sweaters">Look at sweaters</a>
+      </nav>
+      <nav aria-label="Understand him"><h2>Understand him</h2>
+        <a href="/how">How it works</a>
+        <a href="/scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+    </div>
+    <div class="wrap switches">
+      <button id="snow-switch" class="switch" type="button" aria-pressed="false">Snow</button>
+      <button id="noise-switch" class="switch" type="button" aria-pressed="false">Sound</button>
+      <button id="keys-switch" class="switch" type="button" aria-haspopup="dialog">Shortcuts</button>
+    </div>
+  </footer>
 
   <canvas id="snow" class="snow" aria-hidden="true" hidden></canvas>
 
   <dialog id="keys" class="keys" aria-labelledby="keys-title">
-    <h2 id="keys-title">Keys</h2>
+    <h2 id="keys-title">Shortcuts</h2>
     <dl>
       <div><dt><kbd>/</kbd></dt><dd>Type a repo</dd></div>
       <div><dt><kbd>n</kbd></dt><dd>Judge another</dd></div>
@@ -163,8 +362,8 @@
       <div><dt><kbd>m</kbd></dt><dd>Poke Momos</dd></div>
       <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
     </dl>
-    <p><label><input id="keys-on" type="checkbox" checked> Listen to these keys</label></p>
-    <p>You can also paste or drop a GitHub address anywhere on the first page.</p>
+    <p><label><input id="keys-on" type="checkbox" checked> Use these shortcuts</label></p>
+    <p class="note">You can also paste or drop a GitHub address anywhere on the first page.</p>
     <form method="dialog"><button class="button primary">Close</button></form>
   </dialog>
 </body>
