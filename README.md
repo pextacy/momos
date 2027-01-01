@@ -6,7 +6,7 @@ Paste a public GitHub repo. Momos gets a fresh machine, types your README into i
 
 [![Momos, a turquoise puppet, in a dark red sweater that says 60/100 OH NO, beside the verdict "It died on the doorstep."](docs/media/verdict.png)](docs/media/demo.mp4)
 
-[Watch the video](docs/media/demo.mp4) (no sound). They show demo mode: recorded examples of invented projects, whose commands ran on a laptop and not on a Sprite.
+[Watch the video](docs/media/demo.mp4) (49 seconds, no sound): he types this README into a fresh Docker container, not a Sprite. The typing is shown three times as fast. The picture is a recorded example of an invented project.
 
 Momos was the Greek god of mockery. He mocks the repo, never the person. This one was made for Fly.io Hack-mas 2026.
 
