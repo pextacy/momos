@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Momos</title>
+  <meta name="description" content="Does your README work on a computer that isn't yours? Momos types it into a fresh machine, repairs what fails, and knits the sweater the repo deserves.">
+  <meta name="theme-color" content="#ff9dc4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%2312969b'/%3E%3Ccircle cx='5' cy='6.5' r='3.2' fill='%23fff'/%3E%3Ccircle cx='11.2' cy='6' r='2.5' fill='%23fff'/%3E%3Ccircle cx='5.8' cy='7.3' r='1.5'/%3E%3Ccircle cx='11' cy='6.9' r='1.2'/%3E%3Ccircle cx='8.2' cy='9.6' r='1.6' fill='%23e32c4b'/%3E%3C/svg%3E">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" data-local>Momos</a>
+    <p class="tagline">Does your README work on a computer that isn’t yours?</p>
+    <div class="switches">
+      <button id="snow-switch" class="switch" type="button" aria-pressed="false">Snow</button>
+      <button id="noise-switch" class="switch" type="button" aria-pressed="false">Noise</button>
+      <button id="keys-switch" class="switch" type="button" aria-haspopup="dialog">Keys</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <div class="stage" id="stage">
+        <canvas id="sweater" class="sweater" role="img" aria-label="Momos in an ugly knitted sweater. On the chest: SHOW ME."></canvas>
+        <canvas id="face" class="face" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="column">
+        <section class="bubble" aria-labelledby="headline">
+          <p id="where" class="where" hidden></p>
+          <h1 id="headline" class="headline" tabindex="-1">Show me your repo.</h1>
+          <div aria-live="polite">
+            <p id="summary" class="summary">I type your README into a computer that has never seen your project. If a command fails, I try to repair it. Then I work out what your project wants to be, judge it by that, and knit you the sweater it deserves.</p>
+            <p id="spoken" class="offscreen" hidden></p>
+            <p id="notice" class="notice" hidden></p>
+          </div>
+          <p id="since" class="since" hidden></p>
+          <div id="clock" class="clock" hidden>
+            <progress id="clock-bar" max="1" value="0" aria-label="Commands done"></progress>
+            <span id="clock-text"></span>
+          </div>
+          <p id="note" class="note" hidden></p>
+          <noscript><p class="note">This page needs JavaScript to knit.</p></noscript>
+
+          <form id="form" class="form" novalidate>
+            <label for="repo">A public GitHub repo</label>
+            <div class="field">
+              <input id="repo" name="repo" type="text" inputmode="url" placeholder="github.com/owner/name" maxlength="300" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="problem read-as" list="repo-list">
+              <datalist id="repo-list"></datalist>
+              <button id="submit" class="button primary" type="submit">Judge it</button>
+            </div>
+            <p id="read-as" class="note" hidden></p>
+            <p id="problem" class="problem" role="alert"></p>
+            <p id="mode" class="note" hidden></p>
+          </form>
+
+          <div id="actions" class="actions" hidden></div>
+        </section>
+
+        <section id="reader" class="panel" aria-labelledby="reader-title" hidden>
+          <h2 id="reader-title">Not on GitHub yet?</h2>
+          <form id="reader-form" novalidate>
+            <label for="reader-text">Paste your README. I only read it: which commands I would type, and which marks it would lose. It is not kept.</label>
+            <textarea id="reader-text" rows="5" maxlength="200000" spellcheck="false" autocomplete="off" aria-describedby="reader-problem"></textarea>
+            <p id="reader-problem" class="problem" role="alert"></p>
+            <button id="reader-submit" class="button" type="submit">Just read it</button>
+          </form>
+          <div id="reader-answer" class="answer" tabindex="-1" hidden></div>
+        </section>
+
+        <section id="plan" class="panel" aria-labelledby="plan-title" hidden>
+          <h2 id="plan-title">The shortest way up</h2>
+          <p id="plan-total" class="kind" aria-live="polite"></p>
+          <ul id="plan-list" class="plan"></ul>
+        </section>
+
+        <section id="project" class="panel" aria-labelledby="project-title" hidden>
+          <h2 id="project-title">What I take it for</h2>
+          <div id="project-body"></div>
+        </section>
+
+        <section id="steps" class="panel" aria-labelledby="steps-title" hidden>
+          <h2 id="steps-title">What I typed</h2>
+          <div id="steps-tools" class="steps-tools" hidden>
+            <button id="only-bad" class="switch" type="button" aria-pressed="false">Only what went wrong</button>
+            <button id="all-outputs" class="switch" type="button" aria-pressed="false">Open every output</button>
+          </div>
+          <ol id="steps-list" class="steps"></ol>
+          <p id="more" class="more" hidden></p>
+        </section>
+
+        <section id="takeaway" class="panel" aria-labelledby="takeaway-title" hidden>
+          <h2 id="takeaway-title">Take it with you</h2>
+          <div id="takeaway-buttons" class="actions"></div>
+          <ul id="takeaway-files" class="files"></ul>
+        </section>
+
+        <section id="print" class="panel" aria-labelledby="print-title" hidden>
+          <h2 id="print-title">Small print</h2>
+          <dl id="print-list" class="small-print"></dl>
+        </section>
+      </div>
+    </div>
+
+    <section id="marks" class="band" aria-labelledby="marks-title" hidden>
+      <div class="inner">
+        <h2 id="marks-title"><span>The marks</span> <span id="total"></span></h2>
+        <div id="marks-list" class="labels"></div>
+      </div>
+    </section>
+
+    <div id="home">
+      <section id="history" class="laundry" aria-labelledby="history-title" hidden>
+        <h2 id="history-title">Your repos</h2>
+        <p class="lead">Only this browser remembers them.</p>
+        <ul id="history-list" class="history"></ul>
+        <button id="forget" class="button" type="button">Forget them</button>
+      </section>
+
+      <section id="examples" class="laundry" aria-labelledby="examples-title" hidden>
+        <h2 id="examples-title">Recorded examples</h2>
+        <ul id="examples-list" class="line-up"></ul>
+      </section>
+
+      <section class="band" aria-labelledby="kinds-title">
+        <div class="inner">
+          <h2 id="kinds-title">Every project gets its own questions</h2>
+          <p class="lead">Eighty points are the same for everybody: do the commands work, does the README explain itself, is the repo in order. The last twenty depend on what the project is, and on what its README promises.</p>
+          <dl class="questions">
+            <div><dt>A smart contract</dt><dd>Where does it live? Is that play money or real money? Is a key lying around?</dd></div>
+            <div><dt>A game</dt><dd>How do I play it? Can I see it before I install it?</dd></div>
+            <div><dt>A library</dt><dd>Where is the one line of code that uses it?</dd></div>
+            <div><dt>A command line tool</dt><dd>What are the options? What does it print?</dd></div>
+            <div><dt>A trained model</dt><dd>Trained on what? And how good is it, honestly?</dd></div>
+            <div><dt>A README with numbers</dt><dd>I run the command and compare. You would be surprised.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="footer" aria-labelledby="who-title"><div class="panel">
+        <h2 id="who-title">Who is Momos?</h2>
+        <p>The Greek god of mockery. He sat on the jury when three gods held a contest, found fault with every one of them, and was thrown off Olympus for it. He was right, though.</p>
+        <p>He doesn’t judge whether your idea is good, and he doesn’t care what it has won. He judges how far a stranger gets with it.</p>
+      </div></section>
+    </div>
+  </main>
+
+  <canvas id="snow" class="snow" aria-hidden="true" hidden></canvas>
+
+  <dialog id="keys" class="keys" aria-labelledby="keys-title">
+    <h2 id="keys-title">Keys</h2>
+    <dl>
+      <div><dt><kbd>/</kbd></dt><dd>Type a repo</dd></div>
+      <div><dt><kbd>n</kbd></dt><dd>Judge another</dd></div>
+      <div><dt><kbd>s</kbd></dt><dd>Save the sweater</dd></div>
+      <div><dt><kbd>c</kbd></dt><dd>Copy the link</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Poke Momos</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+    </dl>
+    <p><label><input id="keys-on" type="checkbox" checked> Listen to these keys</label></p>
+    <p>You can also paste or drop a GitHub address anywhere on the first page.</p>
+    <form method="dialog"><button class="button primary">Close</button></form>
+  </dialog>
+</body>
+</html>

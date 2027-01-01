@@ -1,0 +1,14 @@
+{
+  "name": "cookie-swap",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Who gets whose cookies. Made up, as an example for Momos.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "invite": "node invite.js"
+  },
+  "dependencies": {
+    "cookie-recipes": "file:../recipes"
+  }
+}

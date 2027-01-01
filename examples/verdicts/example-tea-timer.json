@@ -1,0 +1,217 @@
+{
+  "id": "example-tea-timer",
+  "phase": "done",
+  "repo": "invented/tea-timer",
+  "url": "",
+  "sha": "b7e41c09d2f85a6314ce7790ab3d5f1826e9047c",
+  "createdAt": "2026-12-31T16:32:11.856Z",
+  "finishedAt": "2026-12-31T16:32:18.592Z",
+  "ahead": 0,
+  "words": {
+    "chest": [
+      "90/100",
+      "FINE"
+    ],
+    "headline": "Annoyingly good.",
+    "summary": "I take tea-timer for a web page. All 3 commands in the README of tea-timer work on a laptop. Something even answers on port 4170. No workflow runs these commands, so on the day they break, nobody will hear it. I ran npm test myself, and it passed. Annoying. It is something to look at, and the README shows neither a picture nor a link to try."
+  },
+  "project": {
+    "kind": "web",
+    "label": "a web page",
+    "about": "A tiny web page that tells you when your tea is ready.",
+    "stack": []
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "command": "npm ci",
+      "line": 14,
+      "state": "works",
+      "port": null,
+      "exit": 0,
+      "cause": null,
+      "advice": null,
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "up to date in 148ms",
+      "seconds": 2
+    },
+    {
+      "id": "s2",
+      "command": "npm test",
+      "line": 15,
+      "state": "works",
+      "port": null,
+      "exit": 0,
+      "cause": null,
+      "advice": null,
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "> tea-timer@1.2.0 test\n> node --test\n\n✔ green tea takes two minutes (0.378084ms)\n✔ nobody knows how long coffee takes (0.066333ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 58.204458",
+      "seconds": 2
+    },
+    {
+      "id": "s3",
+      "command": "npm start",
+      "line": 16,
+      "state": "works",
+      "port": 4170,
+      "exit": null,
+      "cause": null,
+      "advice": null,
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "> tea-timer@1.2.0 start\n> node src/server.js\n\nThe kettle is on: http://localhost:4170",
+      "seconds": 3
+    }
+  ],
+  "more": 0,
+  "marks": {
+    "score": 90,
+    "groups": [
+      {
+        "id": "works",
+        "title": "It works",
+        "got": 40,
+        "max": 40,
+        "marks": [
+          {
+            "id": "commands",
+            "got": 40,
+            "max": 40,
+            "reason": "All 3 README commands work",
+            "advice": null
+          }
+        ]
+      },
+      {
+        "id": "readme",
+        "title": "The README",
+        "got": 20,
+        "max": 20,
+        "marks": [
+          {
+            "id": "what",
+            "got": 5,
+            "max": 5,
+            "reason": "It says what this is in the first lines.",
+            "advice": null
+          },
+          {
+            "id": "commands",
+            "got": 5,
+            "max": 5,
+            "reason": "The commands are in a code block, ready to copy.",
+            "advice": null
+          },
+          {
+            "id": "needs",
+            "got": 5,
+            "max": 5,
+            "reason": "It names what must be installed first.",
+            "advice": null
+          },
+          {
+            "id": "result",
+            "got": 5,
+            "max": 5,
+            "reason": "It shows what you get at the end.",
+            "advice": null
+          }
+        ]
+      },
+      {
+        "id": "repo",
+        "title": "The repo",
+        "got": 20,
+        "max": 20,
+        "marks": [
+          {
+            "id": "licence",
+            "got": 5,
+            "max": 5,
+            "reason": "There is a licence: MIT.",
+            "advice": null
+          },
+          {
+            "id": "pinned",
+            "got": 5,
+            "max": 5,
+            "reason": "The versions are pinned.",
+            "advice": null
+          },
+          {
+            "id": "clean",
+            "got": 5,
+            "max": 5,
+            "reason": "Nothing in git that shouldn't be there.",
+            "advice": null
+          },
+          {
+            "id": "tests",
+            "got": 5,
+            "max": 5,
+            "reason": "There are tests.",
+            "advice": null
+          }
+        ]
+      },
+      {
+        "id": "life",
+        "title": "As a web page",
+        "got": 10,
+        "max": 20,
+        "marks": [
+          {
+            "id": "seen",
+            "got": 0,
+            "max": 5,
+            "reason": "It is something to look at, and the README shows neither a picture nor a link to try.",
+            "advice": "Add one screenshot, or a link to a running copy."
+          },
+          {
+            "id": "address",
+            "got": 5,
+            "max": 5,
+            "reason": "The README says port 4170, and port 4170 is where it answers.",
+            "advice": null
+          },
+          {
+            "id": "proof",
+            "got": 5,
+            "max": 5,
+            "reason": "I ran `npm test` myself, and it passed.",
+            "advice": null
+          },
+          {
+            "id": "ci",
+            "got": 0,
+            "max": 5,
+            "reason": "No workflow checks anything.",
+            "advice": "Let a workflow run the README's commands on every push."
+          }
+        ]
+      }
+    ]
+  },
+  "issue": null,
+  "commits": {
+    "from": "2026-01-04",
+    "days": [0,0,0,0,0,0,0,1,0,0,0,4,0,0,0,0,2,1,0,1,0,0,0,4,0,1,2,0,1,0,0,0,4,0,0,0,0,2,1,0,1,0,0,0,4,0,1,2,0,0,0,1,2,0,3,0,0,0,2,1,0,1,0,0,0,4,0,1,2,0,0,0,1,2,0,3,0,0,1,0,0,2,0,0,0,0,4,0,1,2,0,0,0,1,2,0,3,0,0,1,0,0,2,0,0,0,2,0,1,0,0,0,0,0,1,2,0,3,0,0,1,0,0,2,0,0,0,2,0,1,0,0,0,0,3,0,0,1,0,0,0,1,0,0,2,0,0,0,2,0,1,0,0,0,0,3,0,0,1,0,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,3,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,4,0,0,0,3,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,4,0,0,0,0,2,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,4,0,0,0,0,2,1,0,1,0,0,0,4,0,1,2,0,1,0,0,0,4,0,0,0,0,2,1,0,1,0,0,0,4,0,1,2,0,0,0,1,2,0,3,0,0,0,2,1,0,1,0,0,0,4,0,1,2,0,0,0,1,2,0,3,0,0,1,0,0,2,0,0,0,0,4,0,1,2,0,0,0,1,2,0,3,0,0,1,0,0,2,0,0,0,2,0,1,0,0,0,0,0,1,2,0,3,0,0,1,0,0,2,0,0,0,2,0,1,0,0,0,0,3,0,0,1,0,0],
+    "partial": false
+  },
+  "tools": {
+    "node": "v25.2.1",
+    "npm": "11.6.2",
+    "python3": "3.9.6",
+    "go": "1.26.4",
+    "ruby": "2.6.10"
+  },
+  "failure": null,
+  "example": {
+    "note": "Recorded example. The project is invented and so is its calendar. The commands really ran, on a laptop and not on a Sprite."
+  }
+}

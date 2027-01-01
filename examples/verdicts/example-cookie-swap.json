@@ -1,0 +1,225 @@
+{
+  "id": "example-cookie-swap",
+  "phase": "done",
+  "repo": "invented/cookie-swap",
+  "url": "",
+  "sha": "4c19fa7e60b3d8425fe1907ad6b2c38e5571f0da",
+  "createdAt": "2026-12-31T16:32:18.830Z",
+  "finishedAt": "2026-12-31T16:32:28.126Z",
+  "ahead": 0,
+  "words": {
+    "chest": [
+      "60/100",
+      "OH NO"
+    ],
+    "headline": "It died on the doorstep.",
+    "summary": "I take cookie-swap for a web app. The very first command in the README of cookie-swap fails on a laptop. package.json and package-lock.json don't agree, so npm refuses to install. I repaired it, because somebody had to. The repair is below, and I tried it. The README says port 4180, and port 4180 is where it answers. That is rarer than it sounds. It is something to look at, and the README shows neither a picture nor a link to try."
+  },
+  "project": {
+    "kind": "web",
+    "label": "a web app",
+    "about": "Everybody brings one kind of cookie, everybody takes home another.",
+    "stack": []
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "command": "cd app && npm ci",
+      "line": 10,
+      "state": "repaired",
+      "port": null,
+      "exit": 0,
+      "cause": "package.json and package-lock.json don't agree, so npm refuses to install.",
+      "advice": "Run `npm install` and commit the new package-lock.json. It worked for you because your node_modules folder was already there.",
+      "repair": {
+        "commands": [
+          "npm install --no-audit --no-fund"
+        ]
+      },
+      "tried": [],
+      "note": null,
+      "output": "npm error code EUSAGE\nnpm error\nnpm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.\nnpm error\nnpm error Missing: cookie-recipes@0.1.0 from lock file\nnpm error Missing: cookie-recipes@0.1.0 from lock file\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-31T16_32_19_234Z-debug-0.log",
+      "seconds": 6
+    },
+    {
+      "id": "s2",
+      "command": "npm run dev",
+      "line": 12,
+      "state": "works",
+      "port": 4180,
+      "exit": null,
+      "cause": null,
+      "advice": null,
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "> cookie-swap@0.3.0 dev\n> node server.js\n\nCookies at http://localhost:4180",
+      "seconds": 3
+    },
+    {
+      "id": "s3",
+      "command": "npm run invite -- --name <your-name>",
+      "line": 13,
+      "state": "skipped",
+      "port": null,
+      "exit": null,
+      "cause": "It has a blank to fill in, and I won't guess.",
+      "advice": null,
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "",
+      "seconds": null
+    }
+  ],
+  "more": 0,
+  "marks": {
+    "score": 60,
+    "groups": [
+      {
+        "id": "works",
+        "title": "It works",
+        "got": 25,
+        "max": 40,
+        "marks": [
+          {
+            "id": "commands",
+            "got": 25,
+            "max": 40,
+            "reason": "1 of 2 README commands work, 1 more after a repair",
+            "advice": "Repair the first broken command. The rest often follows."
+          }
+        ]
+      },
+      {
+        "id": "readme",
+        "title": "The README",
+        "got": 15,
+        "max": 20,
+        "marks": [
+          {
+            "id": "what",
+            "got": 5,
+            "max": 5,
+            "reason": "It says what this is in the first lines.",
+            "advice": null
+          },
+          {
+            "id": "commands",
+            "got": 5,
+            "max": 5,
+            "reason": "The commands are in a code block, ready to copy.",
+            "advice": null
+          },
+          {
+            "id": "needs",
+            "got": 0,
+            "max": 5,
+            "reason": "It doesn't say what must be installed first.",
+            "advice": "Name what must be installed first, with versions."
+          },
+          {
+            "id": "result",
+            "got": 5,
+            "max": 5,
+            "reason": "It shows what you get at the end.",
+            "advice": null
+          }
+        ]
+      },
+      {
+        "id": "repo",
+        "title": "The repo",
+        "got": 10,
+        "max": 20,
+        "marks": [
+          {
+            "id": "licence",
+            "got": 0,
+            "max": 5,
+            "reason": "No licence.",
+            "advice": "Add a LICENSE file. Without one nobody may use this."
+          },
+          {
+            "id": "pinned",
+            "got": 5,
+            "max": 5,
+            "reason": "The versions are pinned.",
+            "advice": null
+          },
+          {
+            "id": "clean",
+            "got": 5,
+            "max": 5,
+            "reason": "Nothing in git that shouldn't be there.",
+            "advice": null
+          },
+          {
+            "id": "tests",
+            "got": 0,
+            "max": 5,
+            "reason": "No tests.",
+            "advice": "Add one test, even a small one."
+          }
+        ]
+      },
+      {
+        "id": "life",
+        "title": "As a web app",
+        "got": 10,
+        "max": 20,
+        "marks": [
+          {
+            "id": "seen",
+            "got": 0,
+            "max": 5,
+            "reason": "It is something to look at, and the README shows neither a picture nor a link to try.",
+            "advice": "Add one screenshot, or a link to a running copy."
+          },
+          {
+            "id": "address",
+            "got": 5,
+            "max": 5,
+            "reason": "The README says port 4180, and port 4180 is where it answers.",
+            "advice": null
+          },
+          {
+            "id": "ci",
+            "got": 0,
+            "max": 5,
+            "reason": "No workflow checks anything.",
+            "advice": "Let a workflow run the README's commands on every push."
+          },
+          {
+            "id": "recent",
+            "got": 5,
+            "max": 5,
+            "reason": "Somebody was here in the last six months.",
+            "advice": null
+          }
+        ]
+      }
+    ]
+  },
+  "issue": {
+    "title": "`cd app && npm ci` from the README fails on a laptop",
+    "body": "I typed the commands from the README on a laptop at commit `4c19fa7e60b3d8425fe1907ad6b2c38e5571f0da`. One of them failed.\n\n```sh\ncd app && npm ci\n```\n\npackage.json and package-lock.json don't agree, so npm refuses to install.\n\nThe end of the output:\n\n```text\nnpm error code EUSAGE\nnpm error\nnpm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.\nnpm error\nnpm error Missing: cookie-recipes@0.1.0 from lock file\nnpm error Missing: cookie-recipes@0.1.0 from lock file\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-31T16_32_19_234Z-debug-0.log\n```\n\nI tried this and it worked:\n\n```sh\nnpm install --no-audit --no-fund\n```\n\nRun `npm install` and commit the new package-lock.json. It worked for you because your node_modules folder was already there.\n\nOn that machine: node `v25.2.1`, npm `11.6.2`, python3 `3.9.6`, go `1.26.4`, ruby `2.6.10`.\n\nThis is from a recorded example. The project is invented.\n\nFound by Momos, which types READMEs into a fresh machine.",
+    "url": null
+  },
+  "commits": {
+    "from": "2026-01-04",
+    "days": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,0,0,3,1,0,0,0,1,1,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,3,0,0,0,4,0,2,5,1,0,1,1,3,0,2,4,0,0,0,1,4,3,0,2,0,3,0,0,1,1,0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    "partial": false
+  },
+  "tools": {
+    "node": "v25.2.1",
+    "npm": "11.6.2",
+    "python3": "3.9.6",
+    "go": "1.26.4",
+    "ruby": "2.6.10"
+  },
+  "failure": null,
+  "example": {
+    "note": "Recorded example. The project is invented and so is its calendar. The commands really ran, on a laptop and not on a Sprite."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "weekend-project",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Made up, as an example for Momos.",
+  "scripts": {
+    "bundle": "node bundle.js",
+    "start": "node dist/index.js"
+  }
+}

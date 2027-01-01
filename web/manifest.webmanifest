@@ -1,0 +1,10 @@
+{
+  "name": "Momos",
+  "short_name": "Momos",
+  "description": "Does your README work on a computer that isn't yours?",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ff9dc4",
+  "theme_color": "#ff9dc4",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "example-weekend-project",
+  "phase": "done",
+  "repo": "invented/weekend-project",
+  "url": "",
+  "sha": "0f27494b8d13ce5a6072f9e4418bd35c97a0e261",
+  "createdAt": "2026-12-31T16:32:28.366Z",
+  "finishedAt": "2026-12-31T16:32:31.814Z",
+  "ahead": 0,
+  "words": {
+    "chest": [
+      "28/100",
+      "SHAME"
+    ],
+    "headline": "So close. So broken.",
+    "summary": "Command 2 of 3 in the README of weekend-project fails on a laptop. package.json has no script called biuld. I never got to the last one."
+  },
+  "project": {
+    "kind": "other",
+    "label": "a project",
+    "about": null,
+    "stack": []
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "command": "npm install",
+      "line": 6,
+      "state": "works",
+      "port": null,
+      "exit": 0,
+      "cause": null,
+      "advice": null,
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "up to date in 115ms",
+      "seconds": 2
+    },
+    {
+      "id": "s2",
+      "command": "npm run biuld",
+      "line": 7,
+      "state": "broken",
+      "port": null,
+      "exit": 1,
+      "cause": "package.json has no script called biuld.",
+      "advice": "Add the script biuld, or name the right one in the README.",
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "npm error Missing script: \"biuld\"\nnpm error\nnpm error To see a list of scripts, run:\nnpm error   npm run\nnpm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-31T16_32_30_318Z-debug-0.log",
+      "seconds": 2
+    },
+    {
+      "id": "s3",
+      "command": "npm start",
+      "line": 8,
+      "state": "blocked",
+      "port": null,
+      "exit": null,
+      "cause": "Never got there.",
+      "advice": null,
+      "repair": null,
+      "tried": [],
+      "note": null,
+      "output": "",
+      "seconds": null
+    }
+  ],
+  "more": 0,
+  "marks": {
+    "score": 28,
+    "groups": [
+      {
+        "id": "works",
+        "title": "It works",
+        "got": 13,
+        "max": 40,
+        "marks": [
+          {
+            "id": "commands",
+            "got": 13,
+            "max": 40,
+            "reason": "1 of 3 README commands works, and I never got to the last one",
+            "advice": "Repair the first broken command. The rest often follows."
+          }
+        ]
+      },
+      {
+        "id": "readme",
+        "title": "The README",
+        "got": 10,
+        "max": 20,
+        "marks": [
+          {
+            "id": "what",
+            "got": 5,
+            "max": 5,
+            "reason": "It says what this is in the first lines.",
+            "advice": null
+          },
+          {
+            "id": "commands",
+            "got": 5,
+            "max": 5,
+            "reason": "The commands are in a code block, ready to copy.",
+            "advice": null
+          },
+          {
+            "id": "needs",
+            "got": 0,
+            "max": 5,
+            "reason": "It doesn't say what must be installed first.",
+            "advice": "Name what must be installed first, with versions."
+          },
+          {
+            "id": "result",
+            "got": 0,
+            "max": 5,
+            "reason": "It doesn't show what you get at the end.",
+            "advice": "Show what you get at the end: a picture, an address, a line of output."
+          }
+        ]
+      },
+      {
+        "id": "repo",
+        "title": "The repo",
+        "got": 5,
+        "max": 20,
+        "marks": [
+          {
+            "id": "licence",
+            "got": 0,
+            "max": 5,
+            "reason": "No licence.",
+            "advice": "Add a LICENSE file. Without one nobody may use this."
+          },
+          {
+            "id": "pinned",
+            "got": 0,
+            "max": 5,
+            "reason": "package.json has no lockfile.",
+            "advice": "Commit the lockfile, so everybody installs the same thing."
+          },
+          {
+            "id": "clean",
+            "got": 5,
+            "max": 5,
+            "reason": "Nothing in git that shouldn't be there.",
+            "advice": null
+          },
+          {
+            "id": "tests",
+            "got": 0,
+            "max": 5,
+            "reason": "No tests.",
+            "advice": "Add one test, even a small one."
+          }
+        ]
+      },
+      {
+        "id": "life",
+        "title": "Signs of life",
+        "got": 0,
+        "max": 20,
+        "marks": [
+          {
+            "id": "ci",
+            "got": 0,
+            "max": 5,
+            "reason": "No workflow checks anything.",
+            "advice": "Let a workflow run the README's commands on every push."
+          },
+          {
+            "id": "recent",
+            "got": 0,
+            "max": 5,
+            "reason": "No commit in the last six months.",
+            "advice": "If it is finished, say so in the README. If not, touch it."
+          },
+          {
+            "id": "about",
+            "got": 0,
+            "max": 5,
+            "reason": "The description on GitHub is empty.",
+            "advice": "Fill in the description on GitHub. It is the first thing people read."
+          },
+          {
+            "id": "rhythm",
+            "got": 0,
+            "max": 5,
+            "reason": "All of the year's commits are from one day.",
+            "advice": "Commit as you go. One big commit tells no story."
+          }
+        ]
+      }
+    ]
+  },
+  "issue": {
+    "title": "`npm run biuld` from the README fails on a laptop",
+    "body": "I typed the commands from the README on a laptop at commit `0f27494b8d13ce5a6072f9e4418bd35c97a0e261`. One of them failed.\n\n```sh\nnpm run biuld\n```\n\npackage.json has no script called biuld.\n\nThe end of the output:\n\n```text\nnpm error Missing script: \"biuld\"\nnpm error\nnpm error To see a list of scripts, run:\nnpm error   npm run\nnpm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-31T16_32_30_318Z-debug-0.log\n```\n\nAdd the script biuld, or name the right one in the README.\n\nBecause of that, I never got to one later command.\n\nOn that machine: node `v25.2.1`, npm `11.6.2`, python3 `3.9.6`, go `1.26.4`, ruby `2.6.10`.\n\nThis is from a recorded example. The project is invented.\n\nFound by Momos, which types READMEs into a fresh machine.",
+    "url": null
+  },
+  "commits": {
+    "from": "2026-01-04",
+    "days": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    "partial": false
+  },
+  "tools": {
+    "node": "v25.2.1",
+    "npm": "11.6.2",
+    "python3": "3.9.6",
+    "go": "1.26.4",
+    "ruby": "2.6.10"
+  },
+  "failure": null,
+  "example": {
+    "note": "Recorded example. The project is invented and so is its calendar. The commands really ran, on a laptop and not on a Sprite."
+  }
+}
