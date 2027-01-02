@@ -4,8 +4,8 @@
 // Everything that comes back from the bench is untrusted. The repo's code runs there and
 // could write to ~/.momos, so every value is checked before it is used again.
 //
-// Not verified yet: none of these scripts has run on a real Sprite. The first thing to check
-// there is whether a process started with `setsid` outlives the exec that started it.
+// It needs a process started with `setsid` to outlive the exec that started it. On a real Sprite
+// it does: servers answered on their ports there on 2 January 2027.
 
 import { posix } from "node:path";
 import { scriptHeader } from "./bench.ts";

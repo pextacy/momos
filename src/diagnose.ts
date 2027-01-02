@@ -10,7 +10,7 @@
 //
 // The output, the README and the file names are a stranger's text. Nothing from them reaches a
 // sentence or a repair unless it passes `safe`. The signatures come from the tools' sources, their
-// documentation and memory; none of this has run on a real Sprite yet.
+// documentation and memory; most of them have never met a real failure on a Sprite.
 
 import type { Blame, DiagnoseInput, Diagnosis, Repair } from "./types.ts";
 

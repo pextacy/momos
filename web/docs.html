@@ -330,7 +330,7 @@ Signs of life: 0/5
         <section id="sprite" aria-labelledby="sprite-title">
           <h2 id="sprite-title">Put him on a Sprite</h2>
           <div class="callout">
-            <p><strong>Nobody has followed these steps yet.</strong> They were written from the Fly.io documentation of December 2026. This is the short version. Do it with <a href="https://github.com/pextacy/momos#put-him-on-a-sprite">the full steps in the README</a> beside you, because each one has a detail that matters.</p>
+            <p><strong>These steps were followed on 2 January 2027.</strong> This is the short version. Do it with <a href="https://github.com/pextacy/momos#put-him-on-a-sprite">the full steps in the README</a> beside you, because each one has a detail that matters.</p>
           </div>
           <p>There are two kinds of Sprite. The <strong>judge</strong> runs the page and may use the GitHub connector. The <strong>benches</strong> are made for one trial each, run strangers' code, and must never have the connector. So the connector is tied to a label that only the judge has.</p>
           <p>You need a Fly.io organization on Sprites 2, flyctl 0.5.34 or newer, and this code in a public GitHub repo. A trial costs money, so check <a href="https://fly.io/pricing">the prices</a> first.</p>
@@ -417,12 +417,10 @@ npm run check</pre>
         <section id="unfinished" aria-labelledby="unfinished-title">
           <h2 id="unfinished-title">Known limits</h2>
           <div class="callout">
-            <p><strong>He has never run on real Sprites.</strong> Everything about them comes from the documentation and was tested against fakes. Whole trials of real repos have only run in Docker containers. The same goes for the GitHub connector, and for Claude's opinion, which has never seen a real key.</p>
+            <p><strong>He is new to real Sprites.</strong> He has run on them since 2 January 2027, but only for a few trials. Claude's opinion has never been tried with a real key.</p>
           </div>
           <ul class="facts">
-            <li><strong>The first thing to check</strong> is whether a command he starts in the background goes on after the call that started it has ended.</li>
-            <li><strong>Also unchecked:</strong> whether the small token may create a bench with limits on its size, and whether a bench without a connector answers with the empty list he waits for. If not, every trial ends as his bad luck.</li>
-            <li><strong>Visitors may look alike.</strong> He tells them apart by the header <code>Fly-Client-IP</code>, which is documented for Fly.io apps and not for Sprites. Without it all visitors share 6 requests a minute, and one can use up the day.</li>
+            <li><strong>Visitors may look alike.</strong> He tells them apart by the address that Fly.io's proxy gives. People behind one address share 6 requests a minute.</li>
             <li><strong>Repairs are mostly untried.</strong> His diagnoses were tested with error messages from the tools' documentation and sources. He tries each repair before he recommends it, so a wrong one costs time.</li>
             <li><strong>He guesses what a project is</strong> from its files and first lines. If he can't tell, he asks only general questions.</li>
             <li><strong>He reads Markdown.</strong> Steps that are only described in words, or are on another page, he doesn't find.</li>

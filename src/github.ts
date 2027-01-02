@@ -1,7 +1,7 @@
 // Reads everything Momos wants to know about a public repo. Only GET requests, never a token:
 // on a Sprite the connector's gateway adds the credential, elsewhere GitHub's public API is asked.
 //
-// Not verified: the connector has never been tried on a real Sprite. Which headers the gateway
+// Tried with the connector on a real Sprite on 2 January 2027. Which headers the gateway
 // passes on is not documented, so none of them is relied on here.
 
 import { setTimeout as wait } from "node:timers/promises";

@@ -139,7 +139,7 @@ All of them are environment variables. There is no `.env` file, on purpose.
 
 ## Put him on a Sprite
 
-Nobody has followed these steps yet. They were written from the Fly.io documentation of December 2026.
+These steps were followed on 2 January 2027, with flyctl 0.5.46. The small token was made with `fly sprites api` and the login of flyctl, instead of a token from the dashboard. Momos runs at https://momos-cax6m.sprites.app.
 
 There are two kinds of Sprite here. The **judge** runs the page and may use the GitHub connector. The **benches** are made for one trial each, run strangers' code, and must never have the connector. That is why the connector is tied to a label that only the judge has.
 
@@ -268,13 +268,12 @@ The technical notes are in [docs/DOCS.md](docs/DOCS.md).
 
 ## What is unfinished
 
-- He has never run on real Sprites. Everything about them comes from the documentation and was tested against fakes. Whole trials of real repos have only run in Docker containers. The first thing to check on a Sprite is whether a command he starts in the background goes on after the call that started it has ended.
-- Also unchecked: whether the small token may create a bench with limits on its size, and whether a bench without a connector answers with the empty list he waits for. If not, every trial ends as his bad luck.
-- He tells visitors apart by the header `Fly-Client-IP`. That is documented for Fly.io apps, not for Sprites. If a Sprite doesn't send it, all visitors together get 6 requests a minute, and one of them can use up the day.
+- He has run on real Sprites since 2 January 2027, but only for a few trials. Before that, whole trials had only run in Docker containers.
+- He tells visitors apart by the header `Fly-Client-IP`. A Sprite's proxy sends it, and a visitor can't fake it. People behind one address still count as one visitor.
 - Claude's opinion has only been tested with invented answers, never with a real key.
 - He guesses what a project is from its files and first lines. If he can't tell, he asks only general questions.
-- The GitHub connector has never been used either. Without it he reads GitHub anonymously, which allows 60 requests an hour.
-- We don't know which Node.js a new Sprite has, so step 3 may need its second half.
+- Without the GitHub connector he reads GitHub anonymously, which allows 60 requests an hour.
+- A new Sprite had Node.js 26.10 on 2 January 2027. If yours has an older one, step 3 needs its second half.
 - He knows the usual mistakes in Node.js, Python, Go, Rust, Ruby, PHP, Java, .NET, Elixir, CMake and make projects, and some that can happen anywhere, such as a missing tool, database, API key or Docker image. When he doesn't recognise an error, he says so.
 - His diagnoses were tested with error messages written down from the tools' documentation and sources. Most of the repairs have never been tried on a real failure. He tries each one before he recommends it, so a wrong one costs time, not trust.
 - The preview of a posted link has a title and a text, but no picture.

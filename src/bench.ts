@@ -1,11 +1,9 @@
 // The trial machine. One function matters: run a short script, return what it printed.
 //
-// UNTESTED: nothing in this file has ever talked to a real Sprite. It was written from the public
-// docs of the Sprites API (version 2026-12-01) and tested against a fake HTTP server.
-// Check first on a real one: does a process started with `setsid` outlive the exec that started it?
-// The whole trial depends on that. Then: the `exec` line of the answer, the limit of 8192 bytes
-// for one argument, whether the small token may create a Sprite with this `config`, and what the
-// gateway list looks like from a bench: if it isn't what the docs describe, every create fails.
+// Written from the public docs of the Sprites API (version 2026-12-01). The tests use a fake HTTP
+// server. Whole trials ran on real Sprites on 2 January 2027: the small token may create a bench
+// with this `config`, a process started with `setsid` outlives its exec, and the gateway list of
+// a bench is what the docs describe. The limit of 8192 bytes for one argument wasn't tried there.
 
 import { execFile } from "node:child_process";
 import { randomBytes, randomInt } from "node:crypto";
